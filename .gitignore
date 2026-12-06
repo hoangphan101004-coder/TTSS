@@ -1,0 +1,23 @@
+# Code-only publication allowlist. Documentation/data/results remain local.
+/*
+!/.gitignore
+!/requirements.txt
+!/src/
+!/kernels/
+!/tests/
+!/scripts/
+!/.vscode/
+/src/*
+!/src/*.py
+/kernels/*
+!/kernels/*.cl
+/tests/*
+!/tests/*.py
+/scripts/*
+!/scripts/*.py
+!/scripts/*.ps1
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+__pycache__/
+*.pyc
