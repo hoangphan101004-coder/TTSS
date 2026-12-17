@@ -26,3 +26,4 @@
   với ba file mã nguồn đã đọc.
 - Giới hạn: chưa triển khai hoặc kiểm thử chương trình CPU;
   thiết kế đầu ra và cách đo cần được thống nhất với nhóm.
+Commit liên quan: c5bd4b0.
