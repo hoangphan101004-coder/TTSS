@@ -54,3 +54,18 @@ Commit liên quan: 3059e3a
   trong đó phương thức dữ liệu mẫu gồm 5 trường hợp con.
 - Giới hạn: hàm lõi nhận đầu vào đã hợp lệ; chưa triển khai
   early, nhiều tiến trình hoặc đo hiệu năng.
+
+## CPU song song full và kiểm thử - Long
+
+- Thời gian: 17/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ chia đoạn dữ liệu, chạy nhiều tiến trình
+  và kiểm thử kết quả.
+- Prompt chính: hướng dẫn tiếp tục triển khai phần CPU song song.
+- Phần tiếp nhận: parallel.py, check_parallel.py và test_parallel.py.
+- Kiểm chứng: chạy kiểm tra ban đầu với 1, 2, 4 worker;
+  chạy bộ unittest gồm 8 phương thức và tất cả đều đạt.
+- Nội dung đã kiểm tra: chia đoạn, chỉ số khớp nhỏ nhất,
+  số ứng viên đã băm, dữ liệu nhỏ/rỗng và tham số sai.
+- Giới hạn: chưa triển khai early theo lô; chưa đo hiệu năng;
+  chưa kiểm thử toàn bộ các trường hợp lỗi và dữ liệu lớn.

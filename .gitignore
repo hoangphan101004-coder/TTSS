@@ -42,3 +42,6 @@ __pycache__/
 !/cpu_long/__init__.py
 !/cpu_long/serial.py
 !/tests_cpu/test_serial.py
+!/cpu_long/parallel.py
+!/tests_cpu/check_parallel.py
+!/tests_cpu/test_parallel.py
