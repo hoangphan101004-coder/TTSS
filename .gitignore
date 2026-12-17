@@ -47,3 +47,5 @@ __pycache__/
 !/tests_cpu/test_parallel.py
 !/tests_cpu/check_parallel_early.py
 !/tests_cpu/test_early.py
+!/cpu_long/cli.py
+!/tests_cpu/test_cli.py

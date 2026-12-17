@@ -85,3 +85,20 @@ Commit liên quan: 3059e3a
   dữ liệu nhỏ/rỗng, số ứng viên đã xét và batch_size không hợp lệ.
 - Giới hạn: chưa đo hiệu năng; hàm lõi vẫn yêu cầu đầu vào
   được kiểm tra hợp lệ trước khi gọi.
+
+## CLI CPU và kiểm thử tích hợp - Long
+
+- Thời gian: 17/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ nhận tham số, kiểm tra đầu vào,
+  gọi thuật toán CPU và xuất kết quả JSON.
+- Prompt chính: hướng dẫn triển khai lớp chạy chương trình
+  sau khi hoàn thành full và early.
+- Phần tiếp nhận: cpu_long/cli.py, tests_cpu/test_cli.py
+  và mô tả phạm vi đo thời gian.
+- Kiểm chứng: chạy CLI tuần tự/song song, full/early;
+  kiểm tra target sai; chạy toàn bộ 14 test và đều đạt.
+- Kiểm thử tích hợp xác nhận dữ liệu sai sau vị trí khớp
+  vẫn bị từ chối trước khi tìm kiếm.
+- Giới hạn: chưa thực nghiệm hiệu năng với dữ liệu lớn;
+  chưa có phép đo dùng pool có sẵn.

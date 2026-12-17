@@ -232,3 +232,17 @@ là thiết kế cho phần CPU cần triển khai và thống nhất với nhó
 - Kiểm thử đạt trước khi đo hiệu năng.
 - Số liệu thực nghiệm được đo thật và truy vết được về mã nguồn,
   dữ liệu cùng cấu hình chạy.
+
+### Phạm vi đo của CLI hiện tại
+
+- search_ms đo thời gian gọi hàm tìm kiếm, sau khi đã đọc
+  và kiểm tra toàn bộ dữ liệu cùng target.
+- Với engine process, thời gian này bao gồm tạo pool,
+  gửi tác vụ, xử lý, nhận/gộp kết quả và đóng pool.
+- Với đầu vào rỗng, hàm process trả ngay, không tạo pool.
+- end_to_end_ms tính từ trước kiểm tra target và đọc file
+  đến khi hàm tìm kiếm hoàn tất.
+- end_to_end_ms không gồm phân tích tham số dòng lệnh
+  và xuất JSON.
+- CLI xuất timing_scope để mô tả phạm vi đo.
+- Hiện chưa triển khai phép đo dùng pool có sẵn.
