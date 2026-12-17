@@ -33,8 +33,8 @@ def main():
     count = entry["candidate_count"]
     assert len(candidates) == count
 
-    batch_size = 128
-    chunk_size = 64
+    batch_size = 65536
+    chunk_size = 4096
     workers = 2
 
     for label in ("first", "middle", "last", "absent"):
@@ -82,4 +82,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
