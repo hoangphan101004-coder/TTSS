@@ -102,3 +102,15 @@ Commit liên quan: 3059e3a
   vẫn bị từ chối trước khi tìm kiếm.
 - Giới hạn: chưa thực nghiệm hiệu năng với dữ liệu lớn;
   chưa có phép đo dùng pool có sẵn.
+
+## Kiểm tra hợp đồng đầu vào và dữ liệu sinh - Long
+
+- Thời gian: 17/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ kiểm thử đầu vào và đối chiếu CPU với manifest.
+- Prompt chính: hướng dẫn bước chuẩn bị dữ liệu thực nghiệm.
+- Phần tiếp nhận: test_input_contract.py, check_generated.py
+  và hướng dẫn trong docs_cpu/datasets.md.
+- Kiểm chứng: 17 test đạt; xác minh bộ pilot thành công;
+  16 trường hợp CPU trên n1000 khớp manifest.
+- Giới hạn: chưa kiểm tra bộ lớn và chưa đo hiệu năng.

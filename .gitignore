@@ -49,3 +49,7 @@ __pycache__/
 !/tests_cpu/test_early.py
 !/cpu_long/cli.py
 !/tests_cpu/test_cli.py
+!/tests_cpu/test_input_contract.py
+!/tests_cpu/test_input_contract.py
+!/tests_cpu/check_generated.py
+!/docs_cpu/datasets.md
