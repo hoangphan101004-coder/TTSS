@@ -26,3 +26,4 @@ __pycache__/
 /docs_cpu/*
 !/docs_cpu/environment.md
 !/AI_USAGE.md
+!/docs_cpu/specification.md
