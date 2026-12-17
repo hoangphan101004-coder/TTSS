@@ -69,3 +69,19 @@ Commit liên quan: 3059e3a
   số ứng viên đã băm, dữ liệu nhỏ/rỗng và tham số sai.
 - Giới hạn: chưa triển khai early theo lô; chưa đo hiệu năng;
   chưa kiểm thử toàn bộ các trường hợp lỗi và dữ liệu lớn.
+
+## CPU early theo lô và kiểm thử - Long
+
+- Thời gian: 17/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ triển khai dừng theo lô cho CPU tuần tự
+  và CPU nhiều tiến trình.
+- Prompt chính: hướng dẫn tiếp tục sau khi hoàn thành chế độ full.
+- Phần tiếp nhận: hai hàm early, script kiểm tra ban đầu
+  và bộ kiểm thử test_early.py.
+- Kiểm chứng: chạy ví dụ với batch_size 2 và 3;
+  chạy toàn bộ 12 phương thức kiểm thử CPU và đều đạt.
+- Nội dung đã kiểm tra: ranh giới lô, lô cuối ngắn, từ trùng,
+  dữ liệu nhỏ/rỗng, số ứng viên đã xét và batch_size không hợp lệ.
+- Giới hạn: chưa đo hiệu năng; hàm lõi vẫn yêu cầu đầu vào
+  được kiểm tra hợp lệ trước khi gọi.

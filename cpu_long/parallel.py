@@ -73,5 +73,60 @@ def search_process_full(
                     first_index = global_index
 
     return first_index, processed_count
+def search_process_early(
+    candidates: list[bytes],
+    target: bytes,
+    workers: int,
+    chunk_size: int,
+    batch_size: int,
+) -> tuple[int | None, int]:
+    """Dừng theo lô; dữ liệu phải được kiểm tra trước."""
+    if type(workers) is not int or not 1 <= workers <= 61:
+        raise InputError(
+            "ARGUMENT_INVALID",
+            "workers must be an integer from 1 to 61 on Windows",
+        )
+
+    for name, value in (
+        ("chunk_size", chunk_size),
+        ("batch_size", batch_size),
+    ):
+        if type(value) is not int or value <= 0:
+            raise InputError(
+                "ARGUMENT_INVALID",
+                f"{name} must be a positive integer",
+            )
+
+    if not candidates:
+        return None, 0
+
+    processed_count = 0
+
+    with ProcessPoolExecutor(max_workers=workers) as executor:
+        for batch_start, batch in iter_chunks(candidates, batch_size):
+            first_index = None
+
+            futures = {
+                executor.submit(search_chunk_full, chunk, target):
+                    batch_start + chunk_start
+                for chunk_start, chunk in iter_chunks(batch, chunk_size)
+            }
+
+            for future in as_completed(futures):
+                chunk_base = futures[future]
+                local_index, count = future.result()
+                processed_count += count
+
+                if local_index is not None:
+                    global_index = chunk_base + local_index
+
+                    if first_index is None or global_index < first_index:
+                        first_index = global_index
+
+            # Đã thu kết quả của mọi tác vụ trong lô hiện tại.
+            if first_index is not None:
+                return first_index, processed_count
+
+    return None, processed_count
 
 
