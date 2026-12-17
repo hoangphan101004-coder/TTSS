@@ -27,3 +27,17 @@
 - Giới hạn: chưa triển khai hoặc kiểm thử chương trình CPU;
   thiết kế đầu ra và cách đo cần được thống nhất với nhóm.
 Commit liên quan: c5bd4b0.
+
+## Thiết kế chương trình CPU - Long
+
+- Thời gian: 17/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ thiết kế module, PCAM và giao diện hàm CPU.
+- Prompt chính: hướng dẫn bước tiếp theo theo tài liệu;
+  giải thích chỉ số cục bộ và toàn cục.
+- Phần tiếp nhận: nội dung thiết kế trong docs_cpu/design.md.
+- Kiểm chứng: đối chiếu với specification.md và xem ví dụ
+  chuyển chỉ số cục bộ thành toàn cục.
+- Giới hạn: chưa triển khai hoặc chạy kiểm thử các hàm;
+  thiết kế cần được trao đổi với thành viên phụ trách GPU.
+Commit liên quan: 3059e3a

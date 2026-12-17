@@ -28,3 +28,11 @@ __pycache__/
 !/AI_USAGE.md
 !/docs_cpu/specification.md
 !/docs_cpu/design.md
+# CPU sample data and verification script
+!/tests_cpu/
+/tests_cpu/*
+!/tests_cpu/check_small_data.py
+!/tests_cpu/data/
+/tests_cpu/data/*
+!/tests_cpu/data/small.jsonl
+!/tests_cpu/data/small_expected.json
