@@ -36,3 +36,9 @@ __pycache__/
 /tests_cpu/data/*
 !/tests_cpu/data/small.jsonl
 !/tests_cpu/data/small_expected.json
+# CPU implementation and serial tests
+!/cpu_long/
+/cpu_long/*
+!/cpu_long/__init__.py
+!/cpu_long/serial.py
+!/tests_cpu/test_serial.py

@@ -41,3 +41,16 @@ Commit liên quan: c5bd4b0.
 - Giới hạn: chưa triển khai hoặc chạy kiểm thử các hàm;
   thiết kế cần được trao đổi với thành viên phụ trách GPU.
 Commit liên quan: 3059e3a
+
+## CPU tuần tự full và kiểm thử - Long
+
+- Thời gian: 17/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ hiện thực hàm CPU tuần tự và viết kiểm thử.
+- Prompt chính: viết mã để sao chép và hướng dẫn kiểm tra.
+- Phần tiếp nhận: search_serial_full trong cpu_long/serial.py
+  và bộ kiểm thử tests_cpu/test_serial.py.
+- Kiểm chứng: chạy ví dụ nhận (1, 7); chạy unittest đạt 4 phương thức,
+  trong đó phương thức dữ liệu mẫu gồm 5 trường hợp con.
+- Giới hạn: hàm lõi nhận đầu vào đã hợp lệ; chưa triển khai
+  early, nhiều tiến trình hoặc đo hiệu năng.
