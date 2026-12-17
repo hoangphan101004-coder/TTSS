@@ -53,3 +53,5 @@ __pycache__/
 !/tests_cpu/test_input_contract.py
 !/tests_cpu/check_generated.py
 !/docs_cpu/datasets.md
+!/cpu_long/benchmark.py
+!/docs_cpu/benchmark_plan.md

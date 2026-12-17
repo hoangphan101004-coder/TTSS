@@ -114,3 +114,14 @@ Commit liên quan: 3059e3a
 - Kiểm chứng: 17 test đạt; xác minh bộ pilot thành công;
   16 trường hợp CPU trên n1000 khớp manifest.
 - Giới hạn: chưa kiểm tra bộ lớn và chưa đo hiệu năng.
+
+## Chuẩn bị script benchmark CPU - Long
+
+- Thời gian: 18/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ lập kế hoạch và viết script đo CPU.
+- Phần tiếp nhận: benchmark_plan.md, benchmark.py
+  và hướng dẫn lưu dữ liệu thô cùng metadata.
+- Kiểm chứng hiện tại: chạy --help thành công;
+  dữ liệu thực nghiệm đã được xác minh và đối chiếu CPU.
+- Giới hạn: chưa chạy thử vòng đo hoặc benchmark chính thức.
