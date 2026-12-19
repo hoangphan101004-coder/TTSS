@@ -125,3 +125,25 @@ Commit liên quan: 3059e3a
 - Kiểm chứng hiện tại: chạy --help thành công;
   dữ liệu thực nghiệm đã được xác minh và đối chiếu CPU.
 - Giới hạn: chưa chạy thử vòng đo hoặc benchmark chính thức.
+
+## Cập nhật việc sử dụng AI - Long
+
+- Ngày cập nhật: 19/12/2026.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ giải thích, cung cấp mã mẫu,
+  hướng dẫn thao tác và ghi chép quá trình thực hiện.
+- Prompt chính: yêu cầu hướng dẫn từng bước và cung cấp
+  mã đầy đủ để sao chép vào dự án.
+- Phần tiếp nhận bổ sung: mã tổng hợp trong
+  cpu_long/summarize.py và giải thích các trường kết quả.
+- Phân định đóng góp:
+  - AI cung cấp phần lớn mã mẫu và khung tài liệu
+    trong quá trình hướng dẫn.
+  - Tôi thực hiện thao tác trên máy, lưu file,
+    chạy các lệnh và gửi kết quả để được hỗ trợ.
+  - Những chỉnh sửa tôi tự thực hiện cần được ghi cụ thể,
+    không mặc định toàn bộ mã là do tôi tự viết.
+- Trạng thái cập nhật: đã chạy chương trình thực nghiệm
+  và đã tạo summary.csv.
+- Giới hạn: việc chương trình chạy thành công không tự
+  chứng minh rằng tôi đã hiểu hoặc rà soát mọi dòng mã.
