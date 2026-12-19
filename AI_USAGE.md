@@ -147,3 +147,15 @@ Commit liên quan: 3059e3a
   và đã tạo summary.csv.
 - Giới hạn: việc chương trình chạy thành công không tự
   chứng minh rằng tôi đã hiểu hoặc rà soát mọi dòng mã.
+
+## Bổ sung khai báo sử dụng AI - 19/12/2026
+
+- Người sử dụng: Long.
+- Công cụ: ChatGPT.
+- Mục đích: hỗ trợ tạo script vẽ biểu đồ và chuẩn bị hồ sơ đồ án.
+- Phần tiếp nhận: mã mẫu tạo biểu đồ, gợi ý bố cục slide
+  và nội dung ghi nhận đóng góp cá nhân.
+- Kiểm chứng: đã tạo được ba hình biểu đồ; chưa xác nhận
+  độc lập tính chính xác của toàn bộ nội dung biểu đồ.
+- Commit liên quan đến khai báo trước đó: 11dea25.
+- Commit ghi nhận đóng góp: 01a9d9f.
