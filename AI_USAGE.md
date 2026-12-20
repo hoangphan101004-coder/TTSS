@@ -159,3 +159,14 @@ Commit liên quan: 3059e3a
   độc lập tính chính xác của toàn bộ nội dung biểu đồ.
 - Commit liên quan đến khai báo trước đó: 11dea25.
 - Commit ghi nhận đóng góp: 01a9d9f.
+
+### Ngày 21/12/2026 — Rà soát hồ sơ CPU
+
+- Người sử dụng: Long.
+- Công cụ: ChatGPT.
+- Mục đích: Đối chiếu hồ sơ trên GitHub với yêu cầu nộp bài.
+- Tóm tắt prompt: Kiểm tra phần CPU còn thiếu và hướng dẫn bổ sung từng mục.
+- Kết quả AI cung cấp: Checklist, gợi ý nội dung README và lệnh Git.
+- Phần đã sử dụng và chỉnh sửa: [Ghi phần đã giữ, sửa hoặc tự bổ sung.]
+- Cách kiểm chứng: [Ghi những tệp, số liệu hoặc thao tác bạn đã tự đối chiếu.]
+- Commit liên quan: 87bf396 (bảng tổng hợp và ba biểu đồ CPU).
