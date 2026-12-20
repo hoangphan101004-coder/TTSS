@@ -1,0 +1,8 @@
+{
+  "tests_run": 56,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "scope": "git archive HEAD with code/config/tests only, no docs or dataset fixtures"
+}

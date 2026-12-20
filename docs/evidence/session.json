@@ -1,0 +1,25 @@
+{
+  "commit_sha": "8e90a37e53f5bfb55cef4e5d5fc6fee40b60fb12",
+  "working_tree_dirty": false,
+  "warmup_per_config": 3,
+  "measured_per_config": 7,
+  "completed_runs": 210,
+  "runtime_closed": true,
+  "tracked_resources_after_close": 0,
+  "end_to_end_includes_setup": false,
+  "environment": {
+    "environment_os": "Windows-11-10.0.26300-SP0",
+    "environment_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "environment_numpy": "2.3.5",
+    "environment_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "environment_driver": "617.71",
+    "environment_opencl": "OpenCL 3.0 CUDA",
+    "environment_opencl_c": "OpenCL C 1.2"
+  },
+  "local_source_sha256": {
+    "results/run-20261213-193944/runs.csv": "61e1f773c8eb806e8d39c31f0c269bf71ef2877dd3d4479cdc1c8375a6a7ea4f",
+    "results/run-20261213-193944/summary.csv": "038f48ac317066e2d883e9221005ebcbea4a17ff5ce6948af52da91e865f1644",
+    "results/run-20261213-193944/completed.json": "1e40a65b56f739d863869d278b28a1b5a56d585e6535d9ca771ac5b2f36d9d03",
+    "docs/evidence/code-only-tests.json": "d204bbc47b1ed990b2791523f2d03b4c8e1a0d242a7416b87f783202acaf18e6"
+  }
+}
