@@ -1,22 +1,26 @@
 # A2 · Nghiên cứu tấn công từ điển trên dữ liệu tổng hợp
 
-**Lập trình tính toán song song · Phan Huy Hoàng · Phần GPU**
+**Lập trình tính toán song song · Hồ sơ chung của Hoàng và Long**
 
-Nhánh này ghi nhận phần GPU của bài riêng A2. Mục tiêu của tài liệu là trình bày cách thiết kế một bài toán song song, kiểm tra tính đúng và diễn giải phạm vi của số liệu đã thu thập. Dữ liệu thực nghiệm do nhóm tạo cho mục đích học tập.
+Nhóm nghiên cứu cách mô tả và đánh giá tính toán song song trên CPU và GPU trong phạm vi bài tập. Nhánh mặc định lưu phần GPU của Phan Huy Hoàng và mục lục hồ sơ chung. Long quản lý phần CPU trên nhánh riêng. Hai nhánh có chung commit ban đầu và chưa hợp nhất mã nguồn.
 
-## Đọc hồ sơ
+## Đọc theo từng phần
 
-1. [Thiết kế PCAM](docs/PCAM.md) giải thích phân chia, trao đổi, gom việc và ánh xạ.
-2. [Kiểm thử và thực nghiệm](docs/evidence/README.md) phân biệt kết quả kiểm thử phần mềm với các lần đo.
-3. [Đóng góp của Hoàng](CONTRIBUTIONS.md) ghi nhận phạm vi công việc và thời điểm thực hiện.
-4. [Nguồn và giấy phép](THIRD_PARTY_NOTICES.md) liệt kê tài liệu tham khảo cùng các thư viện.
+| Tài liệu | Nội dung |
+| --- | --- |
+| [Phân công và lịch sử](CONTRIBUTIONS.md) | Phạm vi trách nhiệm và mốc đóng góp của từng người |
+| [CPU của Long](docs/cpu/README.md) | Môi trường, tài liệu thiết kế và mức độ kiểm chứng |
+| [GPU của Hoàng](docs/PCAM.md) | Phân chia, trao đổi, gom việc và ánh xạ theo PCAM |
+| [Kiểm chứng thực nghiệm](docs/evidence/README.md) | Bảng đếm, biểu đồ và cách đối chiếu dữ liệu bằng Python |
+| [Đánh giá chung](docs/DANH_GIA.md) | Ý nghĩa của các chỉ số và giới hạn khi so sánh hai máy |
+| [Nguồn và giấy phép](THIRD_PARTY_NOTICES.md) | Nguồn tham khảo và thư viện của phần GPU |
 
-## Kết quả kiểm chứng
+## Kết quả đã đối chiếu
 
-Bộ kiểm thử ngày 06/12 ghi nhận **56 kiểm thử đạt**. Phiên ngày 13/12 ghi nhận **147 lượt đo chính thức** trên 21 cấu hình, cùng 63 lượt làm nóng. Mỗi cấu hình có bảy lượt chính thức. Toàn bộ 210 dòng đều có cờ xác nhận đúng trong nhật ký.
+Hồ sơ GPU ghi nhận **56 kiểm thử đạt** ngày 06/12/2026. Phiên ngày 13/12 có **147 lượt đo chính thức** và **63 lượt làm nóng**. Bảng công khai giữ lại nhóm, giai đoạn và trạng thái kiểm tra của từng lượt. Chạy công cụ sau ở gốc kho để đối chiếu số lượt với bảng tổng hợp và thông tin phiên.
 
-Có thể đối chiếu phép đếm bằng [bảng CSV](docs/evidence/counts.csv) và [thông tin phiên JSON](docs/evidence/session.json). Với mỗi loại lượt, nhân số cấu hình với số lượt mỗi cấu hình, rồi so tổng hai loại với trường `completed_runs`. Các số đếm cho biết mức độ đầy đủ của phiên đo. Chúng không cho biết GPU nhanh hơn CPU bao nhiêu.
+```powershell
+python docs/evidence/check_counts.py
+```
 
-## Phạm vi đánh giá
-
-Kết quả CPU của Long thuộc nhánh khác. Chưa đưa ra kết luận chung về speedup hay efficiency giữa hai thiết bị. Tài liệu bổ sung giữ nguyên commit mã nguồn ban đầu `8e90a37`.
+Hồ sơ CPU ghi nhận 17 kiểm thử đạt theo Long. Bảng kết quả CPU chưa có trong phiên bản đã đối chiếu. Nhóm chưa có đủ minh chứng công khai để kết luận mức tăng tốc giữa hai máy.
