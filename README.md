@@ -28,7 +28,7 @@ Trung vị thời gian từ khi hai mảng đã có trong RAM đến khi nhận 
 
 GPU xử lý kernel trong 0,7199 ms với 64 nhóm, mỗi nhóm 256 work-item. Riêng việc chuyển hai mảng Float32 tổng cộng 128 MB sang GPU mất 13,6760 ms. Kết quả này áp dụng cho một lần tính từ RAM. Nếu dữ liệu đã nằm trên GPU, cần đo lại để so sánh.
 
-**Nguồn số liệu** là phiên đo cục bộ `official20` ngày 20/12/2026 trên Windows 11, Intel Core i7-13650HX (14 nhân, 20 luồng), RAM 16 GB, NVIDIA RTX 4050 Laptop (6 GB), GCC 16.2.0, OpenCL C 1.2, Python 3.12.10 và NumPy 2.3.5. Dữ liệu đo gốc không đi kèm nhánh mã nguồn.
+**Nguồn số liệu** là phiên đo cục bộ `official20` ngày 20/12/2026 trên Windows 11, Intel Core i7-13650HX (14 nhân, 20 luồng), RAM 16 GB, NVIDIA RTX 4050 Laptop (6 GB), GCC 16.2.0, OpenCL C 1.2, Python 3.12.10 và NumPy 2.3.5. Xem [dữ liệu gốc](A1_v2/results/official20/raw.csv), [bảng tổng hợp](A1_v2/results/official20/summary.csv) và [môi trường đo](A1_v2/results/official20/environment.json).
 
 ## Thiết kế theo PCAM
 
@@ -113,3 +113,12 @@ Lệnh chạy đầy đủ tạo thư mục `results/run_...` theo thời điể
 | Kiểm thử | [tests](A1_v2/tests/) |
 
 [Lịch sử phát triển trên GitHub](https://github.com/hoangphan101004-coder/TTSS/commits/feat/tich-vo-huong-cpu-gpu/) · [Đặc tả OpenMP](https://www.openmp.org/specifications/) · [Đặc tả OpenCL](https://registry.khronos.org/OpenCL/)
+
+## Tài liệu và minh chứng
+
+- [Thiết kế PCAM](A1_v2/PCAM.md) và [ví dụ đầu vào, đầu ra](A1_v2/docs/a1/sample.json).
+- [Nhật ký kiểm thử](A1_v2/results/native_tests.log) và [nhật ký đo](A1_v2/results/official20.log).
+- [Hiệu suất CPU](A1_v2/results/official20/cpu_scaling.png) và [kết quả GPU](A1_v2/results/official20/gpu.png).
+- [Đóng góp](CONTRIBUTIONS.md) và [nguồn, giấy phép](THIRD_PARTY_NOTICES.md).
+
+Khi phân tích lại dữ liệu đã công bố, hãy sao chép thư mục `official20` rồi chạy phân tích trên bản sao để giữ nguyên các tệp gốc.

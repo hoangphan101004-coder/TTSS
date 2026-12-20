@@ -1,0 +1,207 @@
+{
+  "measured_at": "2026-12-20T13:01:40.585034+07:00",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+  "physical_cpu_cores": 14,
+  "logical_cpu_threads": 20,
+  "ram_bytes": 16873545728,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_compiler": "MSC v.1943 64 bit (AMD64)",
+  "numpy": "2.3.5",
+  "gpu": {
+    "platform_index": 0,
+    "device_index": 0,
+    "platform_name": "NVIDIA CUDA",
+    "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vendor": "NVIDIA Corporation",
+    "driver": "617.71",
+    "opencl": "OpenCL 3.0 CUDA",
+    "opencl_c": "OpenCL C 1.2",
+    "available": true,
+    "compiler_available": true,
+    "endian_little": true,
+    "address_bits": 64,
+    "global_mem_bytes": 6438780928,
+    "max_alloc_bytes": 1609695232,
+    "max_work_group_size": 1024,
+    "max_work_item_sizes": [
+      1024,
+      1024,
+      64
+    ],
+    "profiling_timer_resolution_ns": 1000
+  },
+  "gpu_compute_units": 20,
+  "kernel_language": "OpenCL C 1.2",
+  "build_flags": "-cl-std=CL1.2",
+  "fast_math": false,
+  "cpu_reference": "C++ serial, OpenMP fixed team requested and actual checked",
+  "numpy_baseline": "np.multiply(dtype=float64) then np.sum(dtype=float64); SIMD may be used; no BLAS",
+  "resource_policy": "p=0 GPU, CPU p denotes workers, no fixed physical core affinity",
+  "git_head": "8e90a37e53f5bfb55cef4e5d5fc6fee40b60fb12",
+  "compiler": "16.2.0 g++ -O3 -fno-fast-math -ffp-contract=off -fopenmp -shared",
+  "sizes": [
+    10000,
+    1000000,
+    16000000
+  ],
+  "repeats": 15,
+  "seed": 20227051,
+  "jobs": [
+    [
+      "python",
+      1,
+      0,
+      0
+    ],
+    [
+      "numpy",
+      1,
+      0,
+      0
+    ],
+    [
+      "serial",
+      1,
+      0,
+      0
+    ],
+    [
+      "threads",
+      1,
+      0,
+      0
+    ],
+    [
+      "threads",
+      2,
+      0,
+      0
+    ],
+    [
+      "threads",
+      4,
+      0,
+      0
+    ],
+    [
+      "threads",
+      8,
+      0,
+      0
+    ],
+    [
+      "threads",
+      14,
+      0,
+      0
+    ],
+    [
+      "gpu",
+      0,
+      32,
+      1
+    ],
+    [
+      "gpu",
+      0,
+      32,
+      8
+    ],
+    [
+      "gpu",
+      0,
+      32,
+      32
+    ],
+    [
+      "gpu",
+      0,
+      32,
+      64
+    ],
+    [
+      "gpu",
+      0,
+      64,
+      1
+    ],
+    [
+      "gpu",
+      0,
+      64,
+      8
+    ],
+    [
+      "gpu",
+      0,
+      64,
+      32
+    ],
+    [
+      "gpu",
+      0,
+      64,
+      64
+    ],
+    [
+      "gpu",
+      0,
+      128,
+      1
+    ],
+    [
+      "gpu",
+      0,
+      128,
+      8
+    ],
+    [
+      "gpu",
+      0,
+      128,
+      32
+    ],
+    [
+      "gpu",
+      0,
+      128,
+      64
+    ],
+    [
+      "gpu",
+      0,
+      256,
+      1
+    ],
+    [
+      "gpu",
+      0,
+      256,
+      8
+    ],
+    [
+      "gpu",
+      0,
+      256,
+      32
+    ],
+    [
+      "gpu",
+      0,
+      256,
+      64
+    ]
+  ],
+  "cpu_method": "openmp",
+  "warmups": 2,
+  "generation_ms": {
+    "10000": 0.45729999999366555,
+    "1000000": 11.825799999996889,
+    "16000000": 208.34130000002915
+  },
+  "status": "complete",
+  "timing": "ms, host wall including GPU event profiling and cleanup, inputs in RAM",
+  "precision": "float32 inputs, float64 multiply and accumulate",
+  "context_build_ms": 806.6714999999931
+}

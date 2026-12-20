@@ -1,0 +1,19 @@
+test_reject (test_a1_analysis.Evidence.test_reject) ... ok
+test_stats (test_a1_analysis.Evidence.test_stats) ... ok
+test_invalid (test_a1_dot.TestA1CPU.test_invalid) ... ok
+test_known (test_a1_dot.TestA1CPU.test_known) ... ok
+test_configuration (test_a1_dot.TestA1GPU.test_configuration) ... ok
+test_grid_and_cleanup (test_a1_dot.TestA1GPU.test_grid_and_cleanup) ... ok
+test_real_and_cancellation (test_a1_dot.TestA1GPU.test_real_and_cancellation) ... ok
+test_sizes_and_resources (test_a1_dot.TestA1GPU.test_sizes_and_resources) ... ok
+test_wide_range (test_a1_dot.TestA1GPU.test_wide_range) ... ok
+test_fractions (test_native_cpu.NativeTests.test_fractions) ... ok
+test_signed_and_empty (test_native_cpu.NativeTests.test_signed_and_empty) ... ok
+test_duplicate_sizes (test_regression.Contracts.test_duplicate_sizes) ... ok
+test_git_optional (test_regression.Contracts.test_git_optional) ... ok
+test_public_functions (test_regression.Contracts.test_public_functions) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.433s
+
+OK
