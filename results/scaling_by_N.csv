@@ -1,0 +1,6 @@
+# Tang toc theo kich thuoc N (dich absent, quet het), so sanh tuan tu voi 1/2/4 luong.
+# Moi o: trung vi cua 7 lan do.
+N,serial_ms,t1_ms,t1_S,t2_ms,t2_S,t4_ms,t4_S
+1000,0.192,0.201,0.955,0.223,0.859,0.159,1.206
+100000,19.499,20.694,0.942,10.752,1.813,5.924,3.291
+1000000,195.680,209.084,0.936,108.076,1.811,55.429,3.530
