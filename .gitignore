@@ -1,57 +1,15 @@
-# Code-only publication allowlist. Documentation/data/results remain local.
-/*
-!/.gitignore
-!/requirements.txt
-!/src/
-!/kernels/
-!/tests/
-!/scripts/
-!/.vscode/
-/src/*
-!/src/*.py
-/kernels/*
-!/kernels/*.cl
-/tests/*
-!/tests/*.py
-/scripts/*
-!/scripts/*.py
-!/scripts/*.ps1
-/.vscode/*
-!/.vscode/settings.json
-!/.vscode/extensions.json
-__pycache__/
-*.pyc
-# Track Long's CPU environment guide
-!/docs_cpu/
-/docs_cpu/*
-!/docs_cpu/environment.md
-!/AI_USAGE.md
-!/docs_cpu/specification.md
-!/docs_cpu/design.md
-# CPU sample data and verification script
-!/tests_cpu/
-/tests_cpu/*
-!/tests_cpu/check_small_data.py
-!/tests_cpu/data/
-/tests_cpu/data/*
-!/tests_cpu/data/small.jsonl
-!/tests_cpu/data/small_expected.json
-# CPU implementation and serial tests
-!/cpu_long/
-/cpu_long/*
-!/cpu_long/__init__.py
-!/cpu_long/serial.py
-!/tests_cpu/test_serial.py
-!/cpu_long/parallel.py
-!/tests_cpu/check_parallel.py
-!/tests_cpu/test_parallel.py
-!/tests_cpu/check_parallel_early.py
-!/tests_cpu/test_early.py
-!/cpu_long/cli.py
-!/tests_cpu/test_cli.py
-!/tests_cpu/test_input_contract.py
-!/tests_cpu/test_input_contract.py
-!/tests_cpu/check_generated.py
-!/docs_cpu/datasets.md
-!/cpu_long/benchmark.py
-!/docs_cpu/benchmark_plan.md
+# San pham bien dich
+dict_attack
+dict_attack.exe
+*.o
+*.obj
+
+# Du lieu sinh tam / file do tam
+*.jsonl
+*.meta
+!tests/data/*.jsonl
+
+# He thong
+.vscode/
+Thumbs.db
+.DS_Store
