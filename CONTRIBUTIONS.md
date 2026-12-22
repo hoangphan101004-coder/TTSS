@@ -1,18 +1,18 @@
-# Đóng góp của các thành viên
+# Nội dung nhánh
 
-## Long - Phần CPU
+Nhánh này chứa lời giải bài **A2 – tấn công từ điển SHA-256**, cài đặt song song
+trên CPU bằng **C++ OpenMP** (nhiều luồng chia sẻ bộ nhớ), kèm bản tuần tự làm mốc.
 
-- Chuẩn bị môi trường phát triển.
-- Tìm hiểu yêu cầu và thiết kế chương trình.
-- Tích hợp mã nguồn với sự hỗ trợ của ChatGPT.
-- Chạy kiểm thử và thu thập kết quả thực nghiệm.
-- Quản lý các commit trên nhánh feat/long-cpu.
-- Khai báo việc sử dụng AI trong AI_USAGE.md.
+## Thành phần
 
-## Hoàng - Phần GPU
+- Cài đặt SHA-256 thuần C++ và chương trình tìm kiếm tuần tự/song song: `src/`.
+- Công cụ biên dịch và đo: `Makefile`, `build.ps1`, `run_bench.ps1`.
+- Kết quả đo thật: `results/`.
+- Tài liệu (đặc tả, thiết kế PCAM + reduction, môi trường, phương pháp đo): `docs/`.
 
-Hoàng sẽ bổ sung và xác nhận đóng góp cá nhân.
+## Khai báo AI
 
-## Ghi chú
+Vai trò của công cụ AI được ghi ở [AI_USAGE.md](AI_USAGE.md). Số liệu thực nghiệm
+là kết quả chạy thật, không do AI tạo.
 
-Các nội dung được AI hỗ trợ được khai báo trong AI_USAGE.md.
+> Phân công cụ thể giữa các thành viên do nhóm bổ sung.
