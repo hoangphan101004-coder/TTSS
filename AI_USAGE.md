@@ -70,6 +70,19 @@ Phạm vi: nhánh `feat/long-cpu` (bài A2, phần CPU).
 - [x] **Kiểm chứng (AI chạy):** 94 phép đối chiếu số liệu và điểm biểu đồ trên slide với tệp kết quả gốc đều khớp; slide biên dịch không lỗi, không tràn khung
 - [x] **Commit liên quan:** commit cập nhật tệp này
 
+### 6. Sửa slide đợt hai và soạn tài liệu luyện thuyết trình
+
+- [x] **Thời gian:** 25/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** Claude Code (Claude Opus 5.6)
+- [x] **Mục đích:** rà lại slide, chuẩn bị lời nói và câu hỏi của thầy
+- [x] **Tóm tắt prompt:** tự rà soát và chỉnh sửa slide; viết một bản PDF để học cách thuyết trình; soạn 10–20 câu thầy có thể hỏi, chủ yếu về PCAM và OpenMP
+- [x] **Kết quả:** thêm một slide ví dụ PCAM, sửa chữ ở sáu slide; PDF 11 trang gồm lời nói từng slide và 20 câu hỏi kèm trả lời; một chương trình thử nhỏ so `static`, `dynamic`, `critical` và trường hợp bỏ `reduction`
+- [x] **Phần đã sử dụng:** slide 20 trang; PDF và chương trình thử chỉ để luyện tập (đều lưu ngoài kho mã)
+- [ ] **Chỉnh sửa của nhóm:** _Long điền sau khi luyện_
+- [x] **Kiểm chứng (AI chạy):** 110 phép đối chiếu trên slide và 43 phép đối chiếu trong PDF đều khớp tệp gốc; chương trình thử chạy trên i7-1255U, số đo không đưa vào `results/` hay slide
+- [x] **Commit liên quan:** commit cập nhật tệp này
+
 ## Đối chiếu quy định của đề bài
 
 - [x] **Số liệu, log, trích dẫn:** không do AI bịa ra; `results/` là đầu ra chạy chương trình ngày 22/12/2026 (theo khai báo cũ của nhánh)
