@@ -57,6 +57,19 @@ Phạm vi: nhánh `feat/long-cpu` (bài A2, phần CPU).
 - [x] **Kiểm chứng (AI chạy trên i7-1255U):** 1.306 chuỗi khớp `hashlib`; 48/48 lần trả đúng chỉ số nhỏ nhất khi đích bị trùng; số đo của lần này không đưa vào `results/`
 - [x] **Commit liên quan:** commit cập nhật tệp này
 
+### 5. Sửa slide
+
+- [x] **Thời gian:** 25/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** Claude Code (Claude Opus 5.6)
+- [x] **Mục đích:** sửa slide theo danh sách góp ý ở mục 4
+- [x] **Tóm tắt prompt:** sửa slide theo danh sách góp ý; không chỉnh sửa nhánh GPU của Hoàng
+- [x] **Kết quả:** sửa các câu sai so với mã, gộp slide trùng ý, viết lại slide SHA-256, thêm một slide kết quả theo kích thước từ điển và ba slide bài A1
+- [x] **Phần đã sử dụng:** chữ, bảng và biểu đồ do AI viết trong slide sau khi sửa (lưu ngoài kho mã); số liệu lấy từ `results/` của nhánh này và `A1_v2/results/official20/` của nhánh `feat/tich-vo-huong-cpu-gpu`
+- [ ] **Chỉnh sửa của nhóm:** _Long điền sau khi duyệt slide_
+- [x] **Kiểm chứng (AI chạy):** 166 phép đối chiếu số liệu và điểm biểu đồ trên slide với tệp kết quả gốc đều khớp; slide biên dịch không lỗi, không tràn khung
+- [x] **Commit liên quan:** commit cập nhật tệp này
+
 ## Đối chiếu quy định của đề bài
 
 - [x] **Số liệu, log, trích dẫn:** không do AI bịa ra; `results/` là đầu ra chạy chương trình ngày 22/12/2026 (theo khai báo cũ của nhánh)
