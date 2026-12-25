@@ -1,60 +1,75 @@
 # Khai báo sử dụng AI
 
-Tài liệu này ghi nhận vai trò của công cụ AI trong nhánh, theo yêu cầu minh bạch
-của đề bài.
+Phạm vi: nhánh `feat/long-cpu` (bài A2, phần CPU).
+Ô `[x]` là mục đã có căn cứ trong kho mã hoặc nhật ký. Ô `[ ]` là mục thành viên phải tự điền hoặc xác nhận.
 
-## Có dùng AI để
+## Lịch sử
 
-- Hỗ trợ viết mã nguồn C++ (`src/sha256.hpp`, `src/dict_attack.cpp`) và các script
-  biên dịch/đo (`build.ps1`, `run_bench.ps1`, `Makefile`).
-- Soạn thảo tài liệu trong `README.md` và `docs/`.
+### 1. Bản CPU bằng Python (đã gỡ khỏi nhánh, xem lại tại commit `e989c33`)
 
-## Không dùng AI để
+- [x] **Thời gian:** 17–21/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** ChatGPT (nhật ký cũ không ghi phiên bản)
+- [x] **Mục đích:** tìm hiểu đề tài, cài môi trường, viết đặc tả, thiết kế PCAM, viết mã, kiểm thử và script đo
+- [x] **Tóm tắt prompt:** giải thích cho người mới, hướng dẫn từng bước; viết mã để sao chép và hướng dẫn kiểm tra
+- [x] **Kết quả:** mã mẫu bản tuần tự, nhiều tiến trình và dừng sớm; bộ kiểm thử; script đo và vẽ biểu đồ; khung tài liệu
+- [x] **Phần đã sử dụng:** AI cung cấp phần lớn mã mẫu và khung tài liệu; Long tích hợp, chạy lệnh và thu kết quả
+- [x] **Chỉnh sửa của nhóm:** dùng Python 3.13.4 thay cho 3.12, điền cấu hình máy thật
+- [x] **Kiểm chứng:** 17 kiểm thử đạt, 16 trường hợp trên bộ 1.000 từ khớp đáp án; chưa kiểm tra độc lập ba biểu đồ
+- [x] **Commit liên quan:** `895956c` đến `e989c33` (nhật ký chi tiết từng ngày: `AI_USAGE.md` tại `e989c33`)
 
-- **Tạo số liệu thực nghiệm.** Mọi con số trong `results/` và trong tài liệu được
-  sinh bằng cách **biên dịch và chạy thật** chương trình trên máy mô tả ở
-  [docs/environment.md](docs/environment.md). `results/raw_bench.txt` là đầu ra thô
-  do `run_bench.ps1` ghi lại; `summary.csv` và `scaling_by_N.csv` chỉ chép lại các
-  con số đó.
-- **Tạo log, biểu đồ hay trích dẫn giả.**
+### 2. Bản CPU bằng C++ OpenMP (bản đang dùng)
 
-## Kiểm chứng tính đúng
+- [x] **Thời gian:** 22/12/2026
+- [x] **Người sử dụng:** Hoàng (theo tác giả commit)
+- [x] **Công cụ/mô hình:** Claude Opus 4.8 (theo dòng `Co-Authored-By` của commit)
+- [x] **Mục đích:** thay bản Python bằng bản C++ OpenMP
+- [ ] **Tóm tắt prompt:** _Hoàng điền_
+- [x] **Kết quả:** `src/`, `Makefile`, `build.ps1`, `run_bench.ps1`, `README.md`, `docs/`
+- [x] **Phần đã sử dụng:** mã nguồn, script và tài liệu trên, hiện có trong nhánh
+- [ ] **Chỉnh sửa của nhóm:** _Hoàng điền_
+- [x] **Kiểm chứng:** chạy trên i7-13650HX, đầu ra ở `results/raw_bench.txt`; đích ở đầu, giữa, cuối và không có trong từ điển đều cho kết quả đúng với 1 và 8 luồng; SHA-256 khớp `hashlib` (theo khai báo cũ, không kèm script)
+- [x] **Commit liên quan:** commit gốc `f166663` (không còn trong lịch sử nhánh), đã tách thành `ddb861b`, `a3a6f4b`, `e12cd07`, `587092f`, `eb0fd30`, `ac90adc`, `c82d576` (xem mục 3)
 
-- SHA-256 tự cài được đối chiếu với `hashlib` chuẩn ở mọi độ dài 0–55 byte (kể cả
-  các biên đệm 54/55/56/63/64 byte): khớp hoàn toàn.
-- Mỗi lượt benchmark tự đối chiếu chỉ số khớp của bản song song với bản tuần tự;
-  mọi cấu hình đều trùng khớp.
+### 3. Tách commit và soạn slide
 
-Có thể tái lập mọi số liệu bằng `build.ps1` rồi `run_bench.ps1` (hoặc `make`); con
-số tuyệt đối sẽ dao động theo máy và theo lượt, nhưng dạng tăng tốc không đổi.
+- [x] **Thời gian:** 24/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** Claude Code (Claude Opus 5.6)
+- [x] **Mục đích:** tách và đặt lại tên commit của bản OpenMP, soạn nháp slide
+- [x] **Tóm tắt prompt:** đổi tên commit "thay toàn bộ…" cho đúng nội dung; tách thành nhiều commit có tên riêng; đọc cả dự án để viết slide theo mẫu HUST Beamer
+- [x] **Kết quả:** một commit của Hoàng tách thành bảy, giữ tác giả và ngày viết gốc, ngày commit là ngày tách thật; nháp slide LaTeX, kể cả hình và biểu đồ vẽ từ số liệu có sẵn
+- [x] **Phần đã sử dụng:** bảy commit ở mục 2; nháp slide (lưu ngoài kho mã)
+- [ ] **Chỉnh sửa của nhóm:** _Long điền phần đã sửa trong slide_
+- [x] **Kiểm chứng (AI chạy):** nội dung sau khi tách trùng commit gốc; 12/12 lần tìm đúng với 1, 4, 8 luồng; 1.300 chuỗi khớp `hashlib`
+- [x] **Commit liên quan:** bảy commit ở mục 2 và `83e69fe`
 
-## Nhật ký bổ sung
+### 4. Rà soát hồ sơ và viết lại tệp này
 
-### Ngày 24/12/2026 — Tách commit và soạn slide
+- [x] **Thời gian:** 25/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** Claude Code (Claude Opus 5.6)
+- [x] **Mục đích:** đối chiếu kho mã với đề bài, rút gọn khai báo AI, góp ý slide
+- [x] **Tóm tắt prompt:** kiểm tra kho mã theo yêu cầu của thầy; viết lại phần AI usage ngắn gọn dạng checklist; xem slide cần sửa gì
+- [x] **Kết quả:** danh sách mục còn thiếu, tệp khai báo này, danh sách góp ý slide
+- [x] **Phần đã sử dụng:** tệp khai báo này
+- [ ] **Chỉnh sửa của nhóm:** _Long điền sau khi duyệt_
+- [x] **Kiểm chứng (AI chạy trên i7-1255U):** 1.306 chuỗi khớp `hashlib`; 48/48 lần trả đúng chỉ số nhỏ nhất khi đích bị trùng; số đo của lần này không đưa vào `results/`
+- [x] **Commit liên quan:** commit cập nhật tệp này
 
-- Người sử dụng: Long.
-- Công cụ: Claude Code (Claude Opus 5.6).
-- Mục đích: đặt lại tên và tách commit của nhánh CPU, soạn slide thuyết trình.
-- Tóm tắt prompt: đổi tên commit "thay toàn bộ…" cho đúng nội dung; đọc cả dự án
-  để viết slide theo mẫu HUST Beamer; tách thành nhiều commit có tên riêng và
-  ghi vào tệp này.
-- Phần AI thực hiện:
-  - Tách commit gốc `f166663` (Hoàng, 22/12/2026) thành bảy commit theo từng phần
-    việc: `ddb861b`, `a3a6f4b`, `e12cd07`, `587092f`, `eb0fd30`, `ac90adc`, `c82d576`.
-    Tác giả và ngày viết giữ theo commit gốc; ngày commit là ngày tách thật.
-  - Viết mục khai báo này.
-  - Soạn bản nháp slide LaTeX gồm bìa và 20 trang, kể cả hình và biểu đồ. Slide
-    lưu ngoài kho mã.
-- Nguồn số liệu trong slide: các tệp kết quả và tài liệu có sẵn trên ba nhánh. AI
-  chỉ tính các đại lượng suy ra như triệu hash/giây và tỉ số thời gian, không tạo
-  số đo mới.
-- Kiểm chứng do AI chạy:
-  - Nội dung tệp sau bảy commit trùng khớp hoàn toàn với commit gốc.
-  - Biên dịch `src/dict_attack.cpp` và tìm đích ở đầu, giữa, cuối và không có trong
-    từ điển 100.000 từ với 1, 4, 8 luồng: 12/12 lần đúng.
-  - So `src/sha256.hpp` với `hashlib` trên 1.300 chuỗi dài 0–64 byte: khớp hết.
-- Giới hạn: chưa ghi nhận phần rà soát của thành viên nhóm đối với slide. Slide chưa
-  có thời gian GPU của bài A2 vì số liệu này chưa có trên kho mã.
+## Đối chiếu quy định của đề bài
 
-Nhật ký dùng ChatGPT cho bản CPU Python trước đây (17–21/12/2026) được giữ trong
-lịch sử tại commit `e989c33`, tệp `AI_USAGE.md`.
+- [x] **Số liệu, log, trích dẫn:** không do AI bịa ra; `results/` là đầu ra chạy chương trình ngày 22/12/2026 (theo khai báo cũ của nhánh)
+- [x] **Race condition:** dữ liệu dùng chung chỉ đọc, `first` gộp bằng `reduction(min:first)`
+- [x] **Deadlock:** không dùng khoá hay `critical`
+- [x] **Sai số:** băm và so khớp bằng số nguyên, không có sai số dấu phẩy động
+- [x] **Rò rỉ tài nguyên:** bộ nhớ do `std::vector` quản lý, không cấp phát thủ công
+- [x] **Nguồn thuật toán:** SHA-256 theo chuẩn NIST FIPS 180-4
+- [ ] **Dữ liệu gửi lên AI:** không có dữ liệu cá nhân, khoá truy cập, mã riêng tư hoặc đề chưa công bố
+
+## Tuyên bố
+
+Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
+
+- [ ] Long đã đọc tệp này, hiểu và bảo vệ được mọi dòng mã trong nhánh
+- [ ] Hoàng đã đọc tệp này, hiểu và bảo vệ được mọi dòng mã trong nhánh
