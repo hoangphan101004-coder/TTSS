@@ -4,7 +4,7 @@ Bài A2: cho một từ điển ứng viên và một mã băm đích, tìm ch�
 viên có `SHA-256` bằng mã đích. Bản tuần tự làm mốc; bản song song dùng **OpenMP**
 (nhiều luồng chia sẻ bộ nhớ trên CPU). Mọi số liệu trong tài liệu là **kết quả đo
 thật**, sinh bằng cách chạy chương trình trên máy mô tả ở [docs/environment.md](docs/environment.md);
-không có số liệu, log hay biểu đồ nào do AI tạo (xem [AI_USAGE.md](AI_USAGE.md)).
+không có số liệu hay log nào do AI bịa ra, biểu đồ vẽ từ số liệu đo (xem [AI_USAGE.md](AI_USAGE.md)).
 
 ## Bài toán
 
