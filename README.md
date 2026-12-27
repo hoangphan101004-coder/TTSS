@@ -26,8 +26,10 @@ i* = min { i : SHA256(c_i) = t }
 | `Makefile` | Biên dịch bằng `g++ -O3 -std=c++17 -fopenmp` |
 | `build.ps1` | Biên dịch trên Windows (tự tìm g++, xử lý đường dẫn có dấu cách, link tĩnh) |
 | `run_bench.ps1` | Chạy kiểm tra đúng + benchmark, ghi `results/raw_bench.txt` |
+| `experiments/openmp_variants.cpp` | So `static`/`dynamic`/`guided`, `reduction`/`critical` và đo riêng phần đọc tệp; kết quả ở `results/openmp_variants/` |
 | `results/` | Kết quả đo thật: `summary.csv`, `scaling_by_N.csv`, `raw_bench.txt` |
-| `docs/` | Đặc tả, thiết kế (PCAM + reduction), môi trường, phương pháp đo |
+| `docs/` | Đặc tả, thiết kế (PCAM + reduction), môi trường, phương pháp đo, slide trình bày |
+| `docs/Bao cao TTSS.pdf` | Báo cáo cuối kỳ của nhóm (bài A1 và A2); mã LaTeX, số liệu và script vẽ biểu đồ ở `docs/bao_cao/` |
 
 ## Biên dịch
 

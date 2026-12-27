@@ -1,0 +1,11 @@
+BÁO CÁO CUỐI KỲ TÍNH TOÁN SONG SONG – NHÓM 99
+
+Mở main.tex trên Overleaf và chọn trình biên dịch XeLaTeX. Nếu biên dịch trên máy, dùng XeLaTeX hai hoặc ba lần để cập nhật mục lục. Giữ nguyên cấu trúc thư mục của tệp ZIP.
+
+Trong main.tex, MSSV của Long nằm ở \masolong. Có thể sửa số nhóm ở \nhom, tên giảng viên ở \gv và ngày trên bìa ở \ngay. Trang 2 để trắng theo mẫu in hai mặt.
+
+Các tệp a1.tex và ketqua.tex chứa chương 1. Tệp a2.tex chứa chương 2. Tệp tongket.tex chứa hai chương cuối và tài liệu tham khảo.
+
+Ba biểu đồ của chương 1 và ba biểu đồ của chương 2 (tên bắt đầu bằng a2_) đã sẵn sàng để biên dịch. Thư mục du_lieu_A1 lưu bảng gốc, bảng tổng hợp và thông tin bộ dữ liệu phiên official20. Khi cần vẽ lại, có thể chạy ve_bieu_do_A1.py từ thư mục dự án trên Windows có Python, ReportLab và Times New Roman. Bảng trong báo cáo là bảng LaTeX, cần cập nhật nếu đổi phiên đo.
+
+Chương 2 lấy số liệu từ thư mục du_lieu_A2, chép từ thư mục results của nhánh feat/long-cpu. Các tệp summary.csv, scaling_by_N.csv và raw_bench.txt là phiên đo ngày 22/12/2026 trên máy i7-13650HX, chỉ có trung vị. Thư mục phuong_an chứa từng lượt đo trên máy i7-1255U. Khi cần vẽ lại, chạy ve_bieu_do_A2.py bằng Python có PyMuPDF.

@@ -1,0 +1,64 @@
+\ch{Kết luận và hướng phát triển}
+\muc{Tổng hợp kết quả của hai bài toán}
+Ở bài toán thứ nhất, nhóm đã khảo sát cùng một phép tính trên CPU và GPU. Ở bài toán thứ hai, nhóm đánh giá các kết quả OpenMP trên CPU. Để đối chiếu hai bài, trước hết ta cần xác định thời gian nào được dùng làm mốc.
+
+\bang{llrrr}{\textbf{Bài} & \textbf{Mốc so sánh} & \textbf{Mốc (ms)} & \textbf{Thời gian (ms)} & \textbf{Tăng tốc}\\\hline
+A1 & OpenMP 1 luồng & 8,5515 & 4,5919 & 1,86 lần\\
+A1 & C++ tuần tự & 8,3982 & 4,5919 & 1,83 lần\\
+A2 & C++ tuần tự & 195,174 & 23,108 & 8,45 lần}{Bảng 3.1. Ảnh hưởng của việc lựa chọn mốc so sánh.}
+
+Hai dòng đầu cùng xét bản OpenMP 4 luồng trên hai véc-tơ có 16 triệu phần tử. Dòng cuối xét bản 20 luồng với một triệu ứng viên của A2. Các chương trình thực hiện những phép toán khác nhau và khối lượng công việc của một phần tử cũng khác nhau. Vì vậy, không thể căn cứ vào cột cuối để xếp hạng chất lượng cài đặt của hai bài.
+
+\muc{Bài học kinh nghiệm}
+Kết quả đáng chú ý trong bài A1 là sự khác nhau giữa thời gian thực hiện hàm tính toán và thời gian để người sử dụng nhận được kết quả. Nếu chỉ nhìn vào 0,7199 ms, ta có thể lựa chọn GPU. Khi xét cả thời gian truyền dữ liệu, phương án OpenMP 4 luồng có trung vị thấp hơn trong điều kiện đầu vào của bài.
+
+Bài A2 cho thấy một vấn đề khác. Khi tăng số luồng từ 2 lên 20, hệ số tăng tốc tăng từ 1,84 lên 8,45 nhưng hiệu suất giảm từ 92,2\% xuống 42,2\%. Nếu mục tiêu là rút ngắn thời gian, ta quan tâm trước hết đến thời gian thực hiện. Nếu cần xem xét hiệu quả sử dụng số luồng được cấp, ta phải xét thêm hiệu suất. Việc so sánh các phương án cũng cho thấy phần việc giao cho mỗi luồng phải đủ lớn, nếu không chương trình song song còn chậm hơn bản tuần tự.
+
+\muc{Hạn chế và hướng phát triển}
+\tieu{Đối với bài toán tích vô hướng}
+Trong ba kích thước đã khảo sát, bản C++ tuần tự có trung vị nhỏ nhất ở 10.000 phần tử và bản OpenMP 4 luồng có trung vị nhỏ nhất ở một triệu phần tử. Giữa hai kích thước này còn một khoảng khá rộng. Các số liệu hiện có chưa xác định được kích thước mà tại đó hai phương án đổi thứ tự.
+
+Trong các lần thực nghiệm tiếp theo, nhóm đề xuất bổ sung một số kích thước trung gian. Tại mỗi kích thước, cần giữ nguyên cách sinh dữ liệu và cách tính thời gian, đồng thời báo cáo cả trung vị lẫn khoảng tứ phân vị. Nếu có sự thay đổi thứ tự giữa các phiên, nên trình bày khoảng kích thước quan sát được thay vì khẳng định một ngưỡng duy nhất.
+
+Ở phía GPU, một trường hợp khác đáng xét là hai véc-tơ đã có sẵn trong bộ nhớ của thiết bị. Khi đó cần ghi rõ vị trí của hai véc-tơ ở thời điểm bắt đầu cũng như vị trí nhận kết quả. Số liệu mới cần được trình bày riêng với Bảng 1.9.
+
+\tieu{Đối với bài toán tấn công từ điển}
+Chương trình nên dừng sớm khi tìm thấy đáp số và đọc tệp song song. Nhóm cũng cần công bố thời gian từng lượt của bản GPU.
+
+\tieu{Đối với việc đánh giá thực nghiệm}
+Độ biến thiên giữa các phiên đo là vấn đề còn bỏ ngỏ ở A2. Để so sánh được các phiên, hồ sơ của mỗi phiên cần ghi ngày đo, phiên bản chương trình, cấu hình phần cứng, trạng thái nguồn điện, nhiệt độ và tải nền nếu thu thập được.
+
+Mỗi bảng tổng hợp nên đi kèm các số đo gốc và cách xác định đại lượng thống kê. Với A1, nhờ có dữ liệu từng lượt, nhóm có thể kiểm tra lại nhận xét về hai cấu hình 4 và 8 luồng. Với A2, cần đo lại phiên ngày 22/12 để bổ sung độ phân tán. Kết quả chỉ áp dụng cho các phiên đo từ 20 đến 26/12/2026.
+
+\ch{Đánh giá và tổng kết}
+\muc{Những kết quả đã đạt được}
+Qua quá trình thực hiện bài tập lớn, nhóm đã vận dụng phương pháp PCAM vào cả hai bài toán. Với bài A1, nhóm tổ chức thực nghiệm trên hai loại bộ xử lý và đối chiếu kết quả với một giá trị tham chiếu tính bằng số nguyên. Việc lưu lại từng lần đo giúp nhóm kiểm tra được cả kết quả tính toán lẫn độ phân tán của thời gian thực hiện.
+
+Đối với bài A2, nhóm đã xây dựng hàm băm SHA-256, bản tuần tự và bản OpenMP, sau đó so sánh các kiểu chia việc và cách đồng bộ. Nhóm cũng phân tích mối liên hệ giữa thời gian thực hiện, hệ số tăng tốc và hiệu suất. Ở cấu hình 20 luồng, việc giảm 88,16\% thời gian và đạt hiệu suất 42,2\% là hai kết quả hoàn toàn phù hợp với nhau.
+
+\muc{Kiến thức và kỹ năng tích lũy}
+\dong{Về thiết kế thuật toán,}{chúng em học được cách xác định phần công việc độc lập, phần cần trao đổi thông tin và điều kiện để mỗi phần tử được xử lý đúng một lần.}
+\dong{Về kiểm tra kết quả,}{việc xây dựng giá trị tham chiếu từ dữ liệu nguyên giúp chúng em giải thích được vì sao sai số bằng 0 trong bài A1 và nhận ra giới hạn của phép kiểm tra này.}
+\dong{Về xử lý số liệu,}{việc xét từng cặp quan sát cho thấy hai nhận xét rút ra từ cùng một bảng số liệu có thể khác nhau nếu thứ tự thực hiện các phép tính thống kê khác nhau.}
+
+\muc{Những điểm cần cải thiện}
+Mỗi kết quả mới được đo trên một cấu hình máy tính. Nhóm chưa có đủ số liệu để tách riêng ảnh hưởng của từng loại nhân, băng thông bộ nhớ và trạng thái hoạt động của máy. Qua bài tập này, chúng em nhận thấy một kết luận thực nghiệm chỉ có ý nghĩa khi nêu rõ dữ liệu đầu vào, mốc so sánh và điều kiện đo đi kèm.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\tieude{Tài liệu tham khảo}
+\newcommand{\nguon}[2]{\par\begingroup\raggedright\interlinepenalty=10000\leftskip=2.1em\noindent\llap{[#1]\hspace{.7em}}#2\par\endgroup\vspace{4pt}}
+\newcommand{\lk}[2]{\href{#1}{\underline{#2}}}
+\nguon{1}{Phan Huy Hoàng (2026). \textit{Tích vô hướng của hai véc-tơ trên CPU và GPU}. Bài tập A1, học phần Tính toán song song. Kho TTSS, nhánh \textit{feat/tich-vo-huong-cpu-gpu}, thư mục A1\_v2. Phiên \textit{official20}, ngày 20/12/2026. Các tệp đối chiếu gồm raw.csv, summary.csv, environment.json và dataset\_manifest.json.\\
+\lk{https://github.com/hoangphan101004-coder/TTSS/tree/feat/tich-vo-huong-cpu-gpu/A1_v2/results/official20}{Kho dữ liệu thực nghiệm A1 trên GitHub}.}
+\nguon{2}{Chu Nguyễn Thành Long, Phan Huy Hoàng (2026). \textit{Tấn công từ điển SHA-256 song song bằng C++ OpenMP}. Bài tập A2, học phần Tính toán song song. Kho TTSS, nhánh \textit{feat/long-cpu}. Các tệp đối chiếu gồm summary.csv, scaling\_by\_N.csv, raw\_bench.txt và thư mục openmp\_variants.\\
+\lk{https://github.com/hoangphan101004-coder/TTSS/tree/feat/long-cpu}{Kho mã nguồn A2 trên GitHub}.}
+\nguon{3}{Ian Foster (1995). \textit{Designing and Building Parallel Programs}. Addison-Wesley, Chương 2, mục 2.1, \lk{https://www.mcs.anl.gov/~itf/dbpp/text/node15.html}{Methodical Design}.}
+\nguon{4}{OpenMP Architecture Review Board (2018). \textit{OpenMP Application Programming Interface}, phiên bản 5.0, mục 2.9.2, Worksharing-Loop Construct, và mục 2.19.5, Reduction Clauses. \lk{https://www.openmp.org/wp-content/uploads/OpenMP-API-Specification-5.0.pdf}{Đặc tả OpenMP 5.0}.}
+\nguon{5}{Khronos Group. \textit{The OpenCL Specification}. Các mục về mô hình thực thi, nhóm công việc và đồng bộ trong nhóm. \lk{https://registry.khronos.org/OpenCL/specs/unified/html/OpenCL_API.html}{Đặc tả OpenCL}.}
+\nguon{6}{National Institute of Standards and Technology (2025). \textit{Digital Identity Guidelines: Authentication and Authenticator Management}. NIST SP 800-63B-4, mục 3.1.1 và 3.2.2. \lk{https://pages.nist.gov/800-63-4/sp800-63b.html}{Hướng dẫn của NIST}.}
+\nguon{7}{National Institute of Standards and Technology (2015). \textit{Secure Hash Standard (SHS)}. FIPS PUB 180-4. \lk{https://csrc.nist.gov/pubs/fips/180-4/upd1/final}{Chuẩn FIPS 180-4}.}
+\nguon{8}{OpenMP Architecture Review Board (2020). \textit{OpenMP Application Programming Interface}, phiên bản 5.1, mục 2.19.7, atomic Construct. \lk{https://www.openmp.org/spec-html/5.1/openmpsu105.html}{Đặc tả OpenMP 5.1}.}
+\nguon{9}{Gene M. Amdahl (1967). \textit{Validity of the single processor approach to achieving large scale computing capabilities}. AFIPS Spring Joint Computer Conference, trang 483--485. \lk{https://doi.org/10.1145/1465482.1465560}{Bài báo của Amdahl}.}
+\nguon{10}{Chu Nguyễn Thành Long, Phan Huy Hoàng (2026). \textit{Tấn công từ điển SHA-256 song song bằng C++ OpenMP}. Bài trình bày, kho TTSS, nhánh \textit{feat/long-cpu}, tệp docs/Slide TTSS.pdf, trang 15--17, phiên đo ngày 25/12/2026. \lk{https://github.com/hoangphan101004-coder/TTSS/blob/feat/long-cpu/docs/Slide\%20TTSS.pdf}{Bài trình bày trên GitHub}.}
+\nguon{11}{Phan Huy Hoàng (2026). \textit{Kiểm chứng hồ sơ GPU}. Kho TTSS, nhánh \textit{feat/hoang-gpu}, thư mục docs/evidence, phiên ngày 13/12/2026. \lk{https://github.com/hoangphan101004-coder/TTSS/tree/feat/hoang-gpu/docs/evidence}{Hồ sơ kiểm chứng GPU trên GitHub}.}

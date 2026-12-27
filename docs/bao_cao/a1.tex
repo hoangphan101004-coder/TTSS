@@ -1,0 +1,134 @@
+\ch{Tích vô hướng của hai véc-tơ}
+\muc{Mô tả bài toán}
+\tieu{Định nghĩa và công thức toán học}
+Cho hai véc-tơ thực \textbf{A}, \textbf{B} có cùng số chiều \textit{N}. Tích vô hướng của hai véc-tơ là một số thực, được xác định bằng cách nhân các tọa độ tương ứng rồi cộng các tích vừa tìm được. Đánh số các phần tử từ 0, ta có
+\congthuc{\textbf{A} = (\duoi{a}{0}, \duoi{a}{1}, …, \duoi{a}{N−1}),\quad \textbf{B} = (\duoi{b}{0}, \duoi{b}{1}, …, \duoi{b}{N−1}).}{1}
+\congthuc{\textit{S} = \textbf{A} · \textbf{B} = \duoi{a}{0}\duoi{b}{0} + \duoi{a}{1}\duoi{b}{1} + … + \duoi{a}{N−1}\duoi{b}{N−1}.}{2}
+
+Chẳng hạn, xét \textbf{A} = (1, 2, 3) và \textbf{B} = (4, 5, 6). Theo công thức (2), tích vô hướng cần tìm là
+\hang{\textit{S} = 1 × 4 + 2 × 5 + 3 × 6 = 4 + 10 + 18 = 32.}
+
+Nếu ta giao hai tích đầu cho một luồng và tích cuối cho một luồng khác thì các tổng thành phần lần lượt là 14 và 18. Cộng hai kết quả này, ta vẫn thu được 32. Ví dụ trên cho thấy có thể tách việc tính từng tích ra khỏi việc tổng hợp kết quả.
+
+\tieu{Đặc tả đầu vào và đầu ra}
+\dong{Đầu vào.}{Hai mảng một chiều có cùng số phần tử, lưu liên tiếp trong bộ nhớ. Mỗi phần tử chiếm 4 byte, được biểu diễn theo kiểu số thực dấu phẩy động có độ chính xác đơn (Float32).}
+\dong{Đầu ra.}{Một số thực có độ chính xác kép (Float64). Chương trình chuyển từng thừa số sang dạng này trước khi nhân và cộng dồn.}
+
+Trong bài toán A1, nhóm xét trường hợp hai mảng đã có sẵn trong bộ nhớ chính của máy tính. Phép tính kết thúc khi chương trình phía máy chủ nhận được giá trị \textit{S}. Quy ước này được áp dụng cho cả CPU và GPU [1].
+
+\clearpage
+\muc{Sinh dữ liệu và xác định kết quả đúng}
+\tieu{Phương pháp sinh dữ liệu}
+Để đánh giá ảnh hưởng của kích thước dữ liệu, nhóm lần lượt chọn \textit{N} bằng 10.000, 1.000.000 và 16.000.000. Ở mỗi kích thước, nhóm sinh hai dãy số nguyên trong đoạn [−16, 16], sau đó chia từng phần tử cho 16 để thu được hai véc-tơ đầu vào.
+
+Gọi \duoi{x}{i}, \duoi{y}{i} là hai số nguyên tại vị trí \textit{i}. Khi đó
+\congthuc{\duoi{a}{i} = \duoi{x}{i}/16,\qquad \duoi{b}{i} = \duoi{y}{i}/16,\qquad \duoi{a}{i}\duoi{b}{i} = \duoi{x}{i}\duoi{y}{i}/256.}{3}
+
+Hạt giống của bộ sinh số được lấy bằng 20.227.051 + \textit{N}. Mỗi cặp mảng được dùng chung cho các phương án ở cùng kích thước. Nhờ vậy, khi thay đổi số luồng, ta không đồng thời thay đổi giá trị các phần tử.
+
+\tieu{Cách tính giá trị tham chiếu}
+Từ (3), ta có thể cộng các tích nguyên bằng biến số nguyên 64 bit rồi chia tổng cho 256 một lần duy nhất. Ví dụ, nếu hai dãy nguyên là (8, −4) và (4, 8) thì tử số bằng 32 − 32 = 0. Hai phần tử của tổng triệt tiêu nhau và kết quả tham chiếu bằng 0.
+
+\bang{rrr}{\textbf{Số phần tử} & \textbf{Hạt giống} & \textbf{Giá trị tham chiếu}\\\hline
+10.000 & 20.237.051 & −32,03125\\
+1.000.000 & 21.227.051 & −134,25390625\\
+16.000.000 & 36.227.051 & −821,7109375}{Bảng 1.1. Dữ liệu của phiên đo ngày 20/12/2026 [1].}
+
+Giá trị tuyệt đối của một tích nguyên không vượt quá 256. Với bộ dữ liệu lớn nhất, tổng các trị tuyệt đối không vượt quá 4.096.000.000. Giới hạn này vượt miền số nguyên 32 bit có dấu. Biến tích lũy 64 bit đủ để chứa tổng trong mọi trường hợp đã nêu.
+
+\clearpage
+\muc{Thiết kế thuật toán theo phương pháp PCAM}
+Theo phương pháp của Ian Foster [3], quá trình thiết kế thuật toán song song gồm bốn bước. Với bài toán tích vô hướng, có thể thấy rõ vai trò của từng bước khi xét cách phân chia một dãy gồm 12 phần tử.
+
+\tieu{Phân chia công việc (Partitioning)}
+Xét 12 phép nhân tương ứng với các chỉ số từ 0 đến 11. Giá trị của tích ở vị trí thứ 5 chỉ phụ thuộc vào hai phần tử cùng chỉ số của \textbf{A} và \textbf{B}. Vì vậy, phép nhân này có thể tiến hành đồng thời với phép nhân ở vị trí thứ 6. Ban đầu ta có 12 công việc độc lập.
+
+\tieu{Trao đổi thông tin (Communication)}
+Hai mảng đầu vào chỉ được đọc. Trong quá trình cộng dồn, nếu hai luồng cùng đọc một tổng cũ rồi lần lượt ghi kết quả mới thì một lần cập nhật có thể bị mất. Ta cho mỗi luồng giữ một tổng riêng và chỉ gộp các tổng thành phần sau khi tính xong phần việc được giao.
+
+\tieu{Gom nhóm công việc (Agglomeration)}
+Nếu tổ chức mỗi phép nhân thành một công việc riêng, lượng tính toán trong từng công việc rất nhỏ. Với 4 luồng, có thể gom 12 phép nhân thành 4 đoạn, mỗi đoạn có 3 phần tử. Luồng thực hiện ngay phép cộng sau mỗi phép nhân, do đó ta không cần tạo thêm một mảng để chứa 12 tích.
+
+\tieu{Ánh xạ lên bộ xử lý (Mapping)}
+Trên CPU, mỗi luồng OpenMP nhận một đoạn liên tiếp. Trên GPU, các đơn vị công việc được tổ chức thành nhiều nhóm. Trong mỗi nhóm, các tổng thành phần được gộp lại trước khi chuyển kết quả về CPU.
+
+Cùng xuất phát từ công thức (2), hai phương án có cách truy cập bộ nhớ và số lần trao đổi dữ liệu khác nhau. Đây là cơ sở để nhóm khảo sát riêng thời gian tính toán và thời gian truyền dữ liệu trong phần thực nghiệm.
+
+\clearpage
+\muc{Cài đặt chương trình trên CPU}
+\tieu{Thuật toán tuần tự}
+Ta khởi tạo biến tổng bằng 0 và duyệt từ phần tử đầu tiên đến phần tử cuối cùng. Sau \textit{k} vòng lặp, biến tổng chứa tổng của \textit{k} tích đầu. Mỗi lần lặp kế tiếp bổ sung đúng một tích, nên khi \textit{k} = \textit{N}, biến tổng nhận giá trị trong (2). Thời gian thực hiện có bậc O(\textit{N}) và bộ nhớ phụ có bậc O(1).
+
+\tieu{Thuật toán song song sử dụng OpenMP}
+Gọi \textit{p} là số luồng thực tế, \textit{t} là số thứ tự của luồng, bắt đầu từ 0. Đặt \duoi{q}{t} bằng phần nguyên của \textit{Nt}/\textit{p}. Luồng \textit{t} nhận các chỉ số thuộc đoạn nửa kín [\duoi{q}{t}, \duoi{q}{t+1}). Chương trình thực hiện phép chia nguyên trực tiếp trong vùng song song [1].
+
+Để xét trường hợp \textit{N} không chia hết cho \textit{p}, ta lấy \textit{N} = 10, \textit{p} = 4. Các mốc phân chia lần lượt là 0, 2, 5, 7 và 10.
+
+\bang{crrcl}{\textbf{Luồng} & \textbf{Đầu} & \textbf{Cận trên} & \textbf{Chỉ số được giao} & \textbf{Số tích}\\\hline
+0 & 0 & 2 & 0, 1 & 2\\
+1 & 2 & 5 & 2, 3, 4 & 3\\
+2 & 5 & 7 & 5, 6 & 2\\
+3 & 7 & 10 & 7, 8, 9 & 3}{Bảng 1.2. Phân chia 10 phần tử cho 4 luồng.}
+
+Cận trên của đoạn trước là cận dưới của đoạn sau. Do cận trên bị loại khỏi đoạn trước, mỗi chỉ số chỉ xuất hiện một lần. Mặt khác, \duoi{q}{0} = 0 và \duoi{q}{p} = \textit{N}, nên không có phần tử nào bị bỏ sót.
+
+Phép gộp tổng được thực hiện bằng mệnh đề \textit{reduction(+:total)} của OpenMP [4]. Trong mã A1, nhóm tự tính hai cận của vòng lặp theo số luồng thực tế. Vì vậy, cách chia ở Bảng 1.2 được xác định ngay trong chương trình.
+
+\clearpage
+\muc{Cài đặt chương trình trên GPU}
+\tieu{Tổ chức các đơn vị tính toán}
+Trong OpenCL, mỗi đơn vị công việc thực hiện hàm tính toán được gọi là một \textit{work-item}. Các đơn vị này được tổ chức thành từng nhóm (\textit{work-group}). Gọi \textit{G} là số nhóm, \textit{L} là số đơn vị trong một nhóm. Tổng số đơn vị là \textit{W} = \textit{G} × \textit{L}.
+
+Đơn vị có chỉ số toàn cục \textit{t} lần lượt xử lý các phần tử ở vị trí \textit{t}, \textit{t} + \textit{W}, \textit{t} + 2\textit{W}, … cho tới khi chỉ số đạt hoặc vượt \textit{N}. Ví dụ, với \textit{N} = 10 và \textit{W} = 4, bốn dãy chỉ số nhận được lần lượt là (0, 4, 8), (1, 5, 9), (2, 6) và (3, 7).
+
+Theo phép chia có dư cho \textit{W}, mỗi chỉ số có duy nhất một số dư trong khoảng từ 0 đến \textit{W} − 1. Số dư này chính là chỉ số của đơn vị được giao xử lý phần tử đó.
+
+\tieu{Phép cộng theo cây trong một nhóm}
+Giả sử bốn tổng cục bộ có giá trị 2, 5, 3 và 6. Trong lần gộp thứ nhất, ta cộng phần tử thứ nhất với phần tử thứ ba, phần tử thứ hai với phần tử thứ tư. Trong lần gộp tiếp theo, ta cộng hai kết quả vừa thu được.
+\hang{(2,\;5,\;3,\;6)\qquad thành \qquad (5,\;11)\qquad rồi thành \qquad 16.}
+
+Các kết quả trung gian được lưu trong bộ nhớ cục bộ của nhóm. Giữa hai lần gộp có một điểm đồng bộ để các giá trị cần dùng đã được ghi xong [5]. Đơn vị không có phần tử đầu vào vẫn đóng góp giá trị 0 và tham gia đồng bộ.
+
+Với \textit{L} = 256, sau 8 lần gộp ta thu được một tổng cho mỗi nhóm. Nếu có 64 nhóm thì CPU chỉ cần nhận 64 số Float64, tương ứng với 512 byte. Chương trình dùng hàm \textit{math.fsum} để cộng các tổng này và trả về kết quả.
+
+\clearpage
+\muc{Tổ chức thực nghiệm}
+\tieu{Môi trường phần cứng và phần mềm}
+Các thông số dưới đây được trích từ tệp ghi nhận môi trường của phiên \textit{official20}. Cả chương trình tuần tự và chương trình song song đều được gọi từ cùng một chương trình điều khiển bằng Python [1].
+
+\bang{ll}{\textbf{Thành phần}&\textbf{Thông số}\\\hline
+Bộ xử lý trung tâm & Intel Core i7-13650HX, 14 nhân, 20 luồng\\
+Bộ nhớ chính & 16 GB\\
+Bộ xử lý đồ họa & NVIDIA GeForce RTX 4050 Laptop, 6 GB\\
+Hệ điều hành & Windows 11, bản dựng 26300\\
+Chương trình CPU & C++, GCC 16.2.0, OpenMP\\
+Chương trình GPU & OpenCL C 1.2, trình điều khiển 617.71\\
+Điều khiển phép đo & Python 3.12.10, NumPy 2.3.5}{Bảng 1.3. Cấu hình máy tính dùng trong thực nghiệm A1.}
+
+Chương trình CPU được biên dịch với các cờ \textit{-O3 -fno-fast-math \mbox{-ffp-contract=off} -fopenmp}. Hai cờ ở giữa giữ nguyên thứ tự các phép tính số thực. Chương trình GPU dùng cờ \textit{-cl-std=CL1.2} [1].
+
+\tieu{Các phương án được khảo sát}
+Ở mỗi kích thước, nhóm xét ba chương trình đối chiếu gồm Python tuần tự, NumPy và C++ tuần tự. Bản NumPy tạo mảng tích ở độ chính xác kép trước khi lấy tổng. Bản C++ cộng dồn trực tiếp trong một vòng lặp. Hai cách tổ chức này có nhu cầu bộ nhớ khác nhau.
+
+\dong{Đối với CPU,}{nhóm chọn số luồng OpenMP lần lượt là 1, 2, 4, 8 và 14. Số luồng mà chương trình ghi nhận được đối chiếu với số luồng yêu cầu.}
+\dong{Đối với GPU,}{số nhóm nhận các giá trị 1, 8, 32, 64. Kích thước của một nhóm nhận các giá trị 32, 64, 128, 256. Có tất cả 16 cách kết hợp.}
+
+Như vậy, ứng với mỗi kích thước có 3 + 5 + 16 = 24 cấu hình. Khi thực hiện trên ba kích thước, ta có tất cả 72 cấu hình cần khảo sát.
+
+\tieu{Quy trình đo thời gian}
+Ở mỗi kích thước dữ liệu, chương trình chạy hai lượt làm nóng rồi thực hiện 15 lượt đo chính thức. Trong mỗi lượt, thứ tự thực hiện 24 cấu hình được xáo trộn. Tổng số bản ghi chính thức là 72 × 15 = 1.080. Thời gian được quy đổi về mili giây (ms).
+
+Khâu sinh dữ liệu, khởi tạo môi trường OpenCL và ghi tệp kết quả được thực hiện ngoài khoảng đo. Chẳng hạn, phiên thử nghiệm ghi nhận khoảng 806,67 ms để thiết lập môi trường và biên dịch chương trình OpenCL. Đây là chi phí phát sinh khi khởi tạo phiên.
+
+Với GPU, thời gian toàn bộ một phép tính còn bao gồm cấp phát bộ nhớ, chép hai mảng sang thiết bị, thực hiện hàm tính toán, đọc và gộp kết quả, thu thập thông tin thời gian và giải phóng tài nguyên. Ta dùng thời gian đo trực tiếp trên máy chủ để so sánh với CPU.
+
+\tieu{Các đại lượng đánh giá}
+Sắp xếp 15 giá trị thời gian theo thứ tự tăng dần, ta chọn giá trị thứ 8 làm trung vị. Gọi \duoi{Q}{1} và \duoi{Q}{3} là các tứ phân vị thứ nhất và thứ ba. Độ rộng của khoảng chứa 50\% số liệu ở giữa được tính theo công thức
+\congthuc{IQR = \duoi{Q}{3} − \duoi{Q}{1}.}{4}
+
+Gọi \duoi{T}{OMP}(1) và \duoi{T}{OMP}(\textit{p}) là trung vị của chương trình OpenMP sử dụng một luồng và \textit{p} luồng. Hệ số tăng tốc và hiệu suất tương ứng là
+\congthuc{\textit{S}(\textit{p}) = \duoi{T}{OMP}(1) / \duoi{T}{OMP}(\textit{p}),\qquad \textit{E}(\textit{p}) = \textit{S}(\textit{p}) / \textit{p}.}{5}
+
+Khi muốn biết người sử dụng tiết kiệm bao nhiêu thời gian so với chương trình C++ tuần tự, ta phải thay tử số trong công thức tính hệ số tăng tốc bằng thời gian của chương trình C++ tuần tự. Hai cách chọn mốc này sẽ được đối chiếu trong phần sau.
+
+\input{ketqua.tex}

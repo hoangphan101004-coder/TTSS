@@ -1,0 +1,59 @@
+﻿OpenMP dictionary attack - 2026-12-22T13:33:46
+check pos=first | 1 thread: Khớp tại chỉ số 0 (100000 ứng viên, 1 luồng, 20.968 ms) | 8 threads: Khớp tại chỉ số 0 (100000 ứng viên, 8 luồng, 6.099 ms)
+check pos=middle | 1 thread: Khớp tại chỉ số 50000 (100000 ứng viên, 1 luồng, 33.901 ms) | 8 threads: Khớp tại chỉ số 50000 (100000 ứng viên, 8 luồng, 8.732 ms)
+check pos=last | 1 thread: Khớp tại chỉ số 99999 (100000 ứng viên, 1 luồng, 20.672 ms) | 8 threads: Khớp tại chỉ số 99999 (100000 ứng viên, 8 luồng, 6.184 ms)
+check pos=absent | 1 thread: Không tìm thấy (100000 ứng viên, 1 luồng, 20.297 ms) | 8 threads: Không tìm thấy (100000 ứng viên, 8 luồng, 4.977 ms)
+
+===== N=1000 =====
+N = 1000 ứng viên   |   3 lượt làm nóng + 7 lượt đo (lấy trung vị)
+
+Cấu hình Thời gian(ms)          S          E   Khớp
+tuần tự        0.192      1.000          -     none
+1       L        0.201      0.955      95.5%   đúng
+2       L        0.223      0.859      42.9%   đúng
+4       L        0.159      1.206      30.1%   đúng
+
+Mã đích: c436acc51f3032ad250c0d1ddd116a783cf40add49fabc94e1d13713ebec4b1e
+Đối chiếu chỉ số khớp giữa song song và tuần tự: tất cả trùng khớp
+
+===== N=100000 =====
+N = 100000 ứng viên   |   3 lượt làm nóng + 7 lượt đo (lấy trung vị)
+
+Cấu hình Thời gian(ms)          S          E   Khớp
+tuần tự       19.499      1.000          -     none
+1       L       20.694      0.942      94.2%   đúng
+2       L       10.752      1.813      90.7%   đúng
+4       L        5.924      3.291      82.3%   đúng
+
+Mã đích: c436acc51f3032ad250c0d1ddd116a783cf40add49fabc94e1d13713ebec4b1e
+Đối chiếu chỉ số khớp giữa song song và tuần tự: tất cả trùng khớp
+
+===== N=1000000 =====
+N = 1000000 ứng viên   |   3 lượt làm nóng + 7 lượt đo (lấy trung vị)
+
+Cấu hình Thời gian(ms)          S          E   Khớp
+tuần tự      195.680      1.000          -     none
+1       L      209.084      0.936      93.6%   đúng
+2       L      108.076      1.811      90.5%   đúng
+4       L       55.429      3.530      88.3%   đúng
+
+Mã đích: c436acc51f3032ad250c0d1ddd116a783cf40add49fabc94e1d13713ebec4b1e
+Đối chiếu chỉ số khớp giữa song song và tuần tự: tất cả trùng khớp
+
+===== N=1000000, thread sweep =====
+N = 1000000 ứng viên   |   3 lượt làm nóng + 7 lượt đo (lấy trung vị)
+
+Cấu hình Thời gian(ms)          S          E   Khớp
+tuần tự      195.174      1.000          -     none
+1       L      209.393      0.932      93.2%   đúng
+2       L      105.823      1.844      92.2%   đúng
+4       L       54.852      3.558      89.0%   đúng
+6       L       47.350      4.122      68.7%   đúng
+8       L       38.153      5.116      63.9%   đúng
+12      L       30.724      6.353      52.9%   đúng
+16      L       25.877      7.542      47.1%   đúng
+20      L       23.108      8.446      42.2%   đúng
+
+Mã đích: c436acc51f3032ad250c0d1ddd116a783cf40add49fabc94e1d13713ebec4b1e
+Đối chiếu chỉ số khớp giữa song song và tuần tự: tất cả trùng khớp
+DONE

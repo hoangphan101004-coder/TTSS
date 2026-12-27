@@ -1,0 +1,93 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage[no-math]{fontspec}
+\setmainfont{lmroman12-regular.otf}[BoldFont=lmroman12-bold.otf,ItalicFont=lmroman12-regular.otf,ItalicFeatures={FakeSlant=.20},BoldItalicFont=lmroman12-bold.otf,BoldItalicFeatures={FakeSlant=.2}]
+\setsansfont{lmroman12-regular.otf}
+\usepackage{graphicx,geometry,fancyhdr,xcolor,eso-pic}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Báo cáo cuối kỳ Tính toán song song},pdfauthor={Phan Huy Hoàng, Chu Nguyễn Thành Long}}
+\geometry{left=3.5cm,right=2.5cm,top=2cm,bottom=2.4cm,headheight=21pt,headsep=22pt,footskip=42pt}
+\newcommand{\nhom}{Nhóm 99}
+\newcommand{\thongtin}{Nhóm sinh viên thực hiện: \nhom}
+\newcommand{\masolong}{20227130}
+\newcommand{\gv}{TS. Vũ Thành Nam}
+\newcommand{\ngay}{Hà Nội, 12/2026}
+\newcommand{\co}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\than}{\co{14}{21}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\than Tính toán song song}
+\fancyhead[R]{\than GVHD: \gv}
+\fancyfoot[L]{\than \nhom}
+\fancyfoot[R]{\than Trang \thepage}
+\renewcommand{\headrulewidth}{.9pt}
+\renewcommand{\footrulewidth}{.9pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\makeatletter
+\renewcommand*\l@chapter[2]{\addvspace{7pt}{\bfseries\@dottedtocline{0}{0em}{2em}{#1}{#2}}}
+\renewcommand*\l@section{\@dottedtocline{1}{1.4em}{2.6em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{3.9em}{3.5em}}
+\newcommand{\mucluc}{\clearpage\pdfbookmark[0]{Mục lục}{mucluc}\tieude{Mục lục}\begingroup\setlength{\parskip}{0pt}\co{14}{21}\@starttoc{toc}\endgroup\clearpage}
+\makeatother
+\newcommand{\tieude}[1]{{\co{20.2}{26}\bfseries #1\par}\vspace{2pt}}
+\newcommand{\ch}[1]{\clearpage\refstepcounter{chapter}\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}\tieude{\thechapter\hspace{1em}#1}}
+\newcommand{\muc}[1]{\par\addvspace{10pt}\refstepcounter{section}\addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}{\co{17}{22}\bfseries\thesection\hspace{1em}#1\par}\nopagebreak}
+\newcommand{\tieu}[1]{\par\addvspace{9pt}\refstepcounter{subsection}\addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}{\bfseries\thesubsection\hspace{1em}#1\par}\nopagebreak}
+\newcommand{\hang}[1]{\par{\centering #1\par}}
+\newcommand{\congthuc}[2]{\par\noindent\hbox to \linewidth{\hfil #1\hfil\llap{(#2)}}\par}
+\newcommand{\duoi}[2]{\textit{#1}\textsubscript{#2}}
+\newcommand{\dong}[2]{\par\begingroup\leftskip=1.45em\noindent\llap{\textbullet\hspace{.55em}}\textbf{#1} #2\par\endgroup}
+\newcommand{\bang}[3]{\par\vspace{4pt}\begingroup\centering\co{13}{17}\renewcommand{\arraystretch}{1.37}\setlength{\tabcolsep}{7pt}\begin{tabular}{#1}\hline #2\\\hline\end{tabular}\par\nopagebreak\vspace{-3pt}\textit{#3}\par\endgroup}
+\newcommand{\hinh}[2]{\par\begingroup\centering\includegraphics[width=\linewidth]{#1}\par\nopagebreak\vspace{-4pt}{\co{13}{17}\textit{#2}\par}\endgroup}
+\newcommand{\khung}[4]{\put(#1,#2){\framebox(#3,#4){}}}
+\newcommand{\giua}[2]{\put(0,#1){\makebox(595.28,0){#2}}}
+\newfontfamily\mathsymbols{texgyretermes-regular.otf}
+\newcommand{\xapxi}{{\mathsymbols ≈}}
+\begin{document}
+\than
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\setlength{\unitlength}{1bp}\begin{picture}(0,0)
+{\linethickness{3.5bp}\color[rgb]{0,0,.75}\khung{42.5}{56.7}{510.3}{728.5}}
+{\linethickness{.95bp}\khung{56.7}{42.5}{481.9}{756.9}\khung{28.35}{70.9}{538.6}{700.1}
+\khung{34}{62.3}{17}{22.7}\khung{544.2}{62.3}{17}{22.7}\khung{34}{756.9}{17}{22.7}\khung{544.2}{756.9}{17}{22.7}}
+\bfseries\co{16}{21}
+\giua{739}{ĐẠI HỌC BÁCH KHOA HÀ NỘI}
+\giua{717}{KHOA TOÁN - TIN}
+\giua{697}{---o0o---}
+\put(240.5,488){\includegraphics[width=114.3bp]{hust.png}}
+\co{18}{23}\giua{463}{BÁO CÁO CUỐI KỲ}\giua{434}{TÍNH TOÁN SONG SONG}
+\co{15}{20}\put(111,373){\textit{ĐỀ TÀI}}
+\co{15}{21}
+\giua{348}{TÍCH VÔ HƯỚNG HAI VÉC-TƠ TRÊN CPU VÀ GPU}
+\giua{325}{TẤN CÔNG TỪ ĐIỂN VỚI OPENMP TRÊN CPU}
+\co{14}{19}
+\giua{280}{GV hướng dẫn: \gv}
+\giua{248}{\thongtin}
+\giua{176}{\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l@{\hspace{25pt}}l@{}}\textit{Họ và tên}&\textit{MSSV}\\[3pt]Phan Huy Hoàng&20227051\\Chu Nguyễn Thành Long&\masolong\end{tabular}}
+\giua{83}{\ngay}
+\end{picture}}}
+\null\clearpage
+\thispagestyle{empty}\null\clearpage
+\pdfbookmark[0]{Lời cảm ơn}{loicamon}
+\tieude{Lời cảm ơn}
+\vspace{11pt}
+Nhóm chúng em xin gửi lời cảm ơn tới các thầy, cô giáo Khoa Toán - Tin, Đại học Bách khoa Hà Nội đã tạo điều kiện để chúng em được học tập và thực hiện bài tập lớn học phần Tính toán song song.
+
+Đặc biệt, chúng em xin chân thành cảm ơn thầy \textbf{\gv} đã giảng dạy và hướng dẫn chúng em trong quá trình học tập. Những kiến thức về phân chia công việc, tổ chức bộ nhớ và đồng bộ giữa các luồng đã giúp chúng em có cơ sở để giải thích các kết quả thực nghiệm.
+
+Trong quá trình thực hiện bài toán tích vô hướng, chúng em có dịp tìm hiểu cách phân chia hai véc-tơ cho các luồng và cách gộp các tổng thành phần. Khi đối chiếu kết quả trên CPU và GPU, chúng em nhận thấy việc lựa chọn thời điểm bắt đầu và kết thúc phép đo cũng có ảnh hưởng đến kết luận thu được.
+
+Qua hai bài tập, chúng em đã vận dụng những kiến thức trên lớp để tìm hiểu điều kiện mà việc huy động thêm tài nguyên tính toán có thể rút ngắn thời gian thực hiện cùng một khối lượng công việc.
+
+Do kinh nghiệm thực nghiệm còn hạn chế, một số nhận xét trong báo cáo mới chỉ được kiểm chứng trên một máy tính. Nhóm chúng em rất mong nhận được những ý kiến đóng góp của thầy để tiếp tục hoàn thiện bài làm.
+
+Chúng em xin chân thành cảm ơn thầy!
+
+\begin{flushright}\bfseries \nhom\hspace{1em}\\Phan Huy Hoàng\hspace{1em}\\Chu Nguyễn Thành Long\hspace{1em}\end{flushright}
+\mucluc
+\input{a1.tex}
+\input{a2.tex}
+\input{tongket.tex}
+\end{document}

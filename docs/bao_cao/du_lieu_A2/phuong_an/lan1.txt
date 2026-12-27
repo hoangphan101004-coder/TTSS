@@ -1,0 +1,24 @@
+[1] Tính đúng: 15 phương án x 200 lần trên từ điển có 8 từ trùng, sai 0 lần
+
+[2] N = 1000000, 3 lượt làm nóng + 7 lượt đo, máy có 12 luồng phần cứng
+variant            luồng trung vị            min-max      IQR        S
+doc_tep                 1      112.6        107.3-136.7      5.0        -
+tuan_tu                 1      220.0        212.6-236.5     10.5     1.00
+static                  4       79.2          70.3-90.6      9.8     2.78
+dynamic_1               4      252.2        200.9-291.5     61.3     0.87
+dynamic_1024            4       78.6         76.7-163.5      9.8     2.80
+guided                  4       88.9         79.9-106.1     14.8     2.47
+static                  8       54.5          52.6-57.0      2.0     4.04
+dynamic_1               8      297.1        292.7-299.0      2.8     0.74
+dynamic_1024            8       50.9          47.7-53.6      3.3     4.32
+guided                  8       52.5          49.6-54.7      2.5     4.19
+static                 12       42.0          39.8-54.5      7.3     5.24
+dynamic_1              12      328.1        297.5-334.2     26.0     0.67
+dynamic_1024           12       39.6          37.7-69.8      4.2     5.55
+guided                 12       40.1          39.0-54.6      8.8     5.49
+critical_moi_vong       8      209.3        198.4-212.0      4.1     1.05
+critical_khi_khop       8       53.4          51.3-62.6      5.2     4.12
+Mọi lượt của mọi phương án đều khớp bản tuần tự
+
+[3] Race condition, 8 luồng, từ điển 512 từ có 8 từ trùng, chạy 60000 lần mỗi bản
+    không đồng bộ: sai 73 lần;  reduction: sai 0 lần

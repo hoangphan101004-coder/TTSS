@@ -1,0 +1,106 @@
+\clearpage
+\muc{Kết quả thực nghiệm trên CPU}
+\tieu{Kiểm tra kết quả tính toán}
+Đối với mỗi bản ghi, nhóm lấy trị tuyệt đối của hiệu giữa kết quả tính được và giá trị tham chiếu ở Bảng 1.1. Qua đối chiếu tệp dữ liệu gốc, cả 1.080 bản ghi đều có sai số tuyệt đối bằng 0. Ở các lượt chạy OpenMP, số luồng thực tế cũng trùng với số luồng yêu cầu [1].
+
+Kết quả trên có thể giải thích trực tiếp từ cách sinh dữ liệu. Mỗi tích là một bội của 1/256, có thể biểu diễn hữu hạn trong hệ nhị phân. Trị tuyệt đối của tử số trong mọi tổng thành phần đều bị chặn bởi 4.096.000.000, nhỏ hơn 2\textsuperscript{53}. Với độ chính xác kép, các phép cộng trong trường hợp này vẫn giữ được giá trị chính xác.
+
+Với dữ liệu thực bất kỳ, thứ tự cộng có thể làm thay đổi sai số làm tròn. Do đó, từ kết quả của ba bộ dữ liệu trên, ta chưa thể suy ra mọi phép cộng song song đều cho kết quả trùng khít với phép cộng tuần tự.
+
+\tieu{Ảnh hưởng của kích thước dữ liệu}
+\bang{lrrr}{\textbf{Chương trình} & \textbf{10.000} & \textbf{1.000.000} & \textbf{16.000.000}\\\hline
+Python tuần tự & 0,7688 & 76,5638 & 1.214,2545\\
+NumPy & 0,0519 & 2,8851 & 47,3493\\
+C++ tuần tự & \textbf{0,0081} & 0,4866 & 8,3982\\
+OpenMP, 1 luồng & 0,0153 & 0,5029 & 8,5515\\
+OpenMP, 2 luồng & 0,0644 & 0,4268 & 5,6565\\
+OpenMP, 4 luồng & 0,1270 & \textbf{0,4122} & \textbf{4,5919}\\
+OpenMP, 8 luồng & 0,3829 & 0,6832 & 4,6026\\
+OpenMP, 14 luồng & 0,8049 & 1,0359 & 4,8748}{Bảng 1.4. Trung vị thời gian trên CPU theo số phần tử (ms).}
+
+Với 10.000 phần tử, bản C++ tuần tự chỉ mất 8,1 micro giây. Ở kích thước này, cả năm cấu hình OpenMP đều chậm hơn bản tuần tự. Khi tăng lên một triệu phần tử, hai cấu hình 2 luồng và 4 luồng bắt đầu cho thời gian thấp hơn.
+
+\clearpage
+\tieu{Hệ số tăng tốc và hiệu suất}
+Xét trường hợp \textit{N} = 16.000.000. Thay các giá trị ở cột cuối của Bảng 1.4 vào công thức (5), với 4 luồng ta thu được
+\hang{\textit{S}(4) = 8,5515 / 4,5919 \xapxi{} 1,8623, \quad \textit{E}(4) \xapxi{} 46,56\%.}
+
+\bang{rrrrr}{\textbf{Số luồng} & \textbf{Trung vị (ms)} & \textbf{IQR (ms)} & \textbf{S(p)} & \textbf{E(p)}\\\hline
+1 & 8,5515 & 0,7415 & 1,0000 & 100,00\%\\
+2 & 5,6565 & 0,5794 & 1,5118 & 75,59\%\\
+4 & 4,5919 & 0,6052 & 1,8623 & 46,56\%\\
+8 & 4,6026 & 0,8085 & 1,8580 & 23,22\%\\
+14 & 4,8748 & 0,5149 & 1,7542 & 12,53\%}{Bảng 1.5. Kết quả OpenMP với 16 triệu phần tử.}
+
+\hinh{openmp.pdf}{Hình 1.1. Điểm vuông biểu diễn trung vị. Hai đầu đoạn thẳng ứng với các tứ phân vị thứ nhất và thứ ba.}
+
+Từ 1 lên 2 luồng, thời gian giảm 2,8950 ms. Từ 2 lên 4 luồng, mức giảm còn 1,0646 ms. Khi tăng tiếp từ 4 lên 8 luồng, trung vị thay đổi rất ít trong khi số luồng tăng gấp đôi. Vì thế, hiệu suất tính theo công thức (5) giảm từ 46,56\% xuống còn 23,22\%.
+
+Nếu lấy C++ tuần tự làm mốc thì hệ số tăng tốc của bản 4 luồng là 8,3982 / 4,5919 \xapxi{} 1,83 lần. Sự khác nhau giữa 1,83 và 1,86 xuất phát từ hai giá trị ở tử số.
+
+Bảng 1.6 xét hai kích thước còn lại với cùng cách tính.\par\nopagebreak
+
+\bang{rrrrrrr}{& \multicolumn{3}{c}{\textbf{10.000 phần tử}} & \multicolumn{3}{c}{\textbf{1.000.000 phần tử}}\\
+\textbf{Luồng} & \textbf{IQR} & \textbf{S(p)} & \textbf{E(p)} & \textbf{IQR} & \textbf{S(p)} & \textbf{E(p)}\\\hline
+1 & 0,0023 & 1,0000 & 100,00\% & 0,1120 & 1,0000 & 100,00\%\\
+2 & 0,0655 & 0,2376 & 11,88\% & 0,1988 & 1,1783 & 58,92\%\\
+4 & 0,1633 & 0,1205 & 3,01\% & 0,2227 & 1,2200 & 30,50\%\\
+8 & 0,3876 & 0,0400 & 0,50\% & 0,4483 & 0,7361 & 9,20\%\\
+14 & 0,3368 & 0,0190 & 0,14\% & 0,3294 & 0,4855 & 3,47\%}{Bảng 1.6. IQR (ms), hệ số tăng tốc và hiệu suất ở hai kích thước nhỏ.}
+
+Với 10.000 phần tử, mọi cấu hình từ 2 luồng trở lên đều chậm hơn bản 1 luồng. Với một triệu phần tử, hệ số tăng tốc lớn nhất chỉ là 1,2200, đạt được ở 4 luồng. Ở hai kích thước này, IQR khá lớn so với trung vị. Chẳng hạn, với 10.000 phần tử và 4 luồng, IQR là 0,1633 ms trong khi trung vị là 0,1270 ms. Vì vậy, các hệ số trong Bảng 1.6 chỉ nên xem là giá trị gần đúng.
+
+\clearpage
+\tieu{Đối chiếu kết quả của 4 luồng và 8 luồng}
+Từ Bảng 1.5, hiệu hai trung vị là 4,6026 − 4,5919 = 0,0107 ms, tức 10,7 micro giây. Nếu chỉ căn cứ vào cột trung vị, ta dễ đi tới nhận xét rằng 4 luồng luôn cho kết quả tốt hơn. Để xem nhận xét này có phù hợp với số liệu hay không, nhóm xét từng lượt đo.
+
+Gọi \duoi{D}{j} là thời gian của bản 8 luồng trừ đi thời gian của bản 4 luồng trong cùng lượt thứ \textit{j}. Khi \duoi{D}{j} dương, bản 4 luồng chạy nhanh hơn. Khi \duoi{D}{j} âm, bản 8 luồng chạy nhanh hơn.
+
+\hinh{chenhlech.pdf}{Hình 1.2. Hiệu thời gian của hai cấu hình trong 15 lượt đo ở cùng kích thước 16 triệu phần tử.}
+
+Qua Hình 1.2, ta thấy 4 luồng có thời gian nhỏ hơn trong 7 lượt và 8 luồng có thời gian nhỏ hơn trong 8 lượt. Ở lượt thứ 3, hai giá trị cách nhau 5,339 ms. Nhóm giữ nguyên lượt này vì chưa có căn cứ xác định đó là một phép đo sai.
+
+Trung vị của 15 hiệu bằng −0,1171 ms, trong khi hiệu của hai trung vị bằng 0,0107 ms. Hai đại lượng này được tính theo thứ tự khác nhau. Khi sắp xếp từng dãy độc lập, hai giá trị đứng giữa có thể thuộc hai lượt khác nhau.
+
+Mỗi lượt gồm nhiều cấu hình chạy lần lượt theo thứ tự đã xáo trộn. Vì vậy, việc đối chiếu theo lượt chỉ có ý nghĩa mô tả. Kết luận phù hợp với phiên đo này là hai cấu hình có trung vị gần nhau.
+
+\clearpage
+\muc{Kết quả thực nghiệm trên GPU}
+\tieu{Ảnh hưởng của số nhóm và kích thước nhóm}
+Giữ nguyên hai véc-tơ có 16 triệu phần tử, nhóm thay đổi số nhóm \textit{G} và số đơn vị trong một nhóm \textit{L}. Mỗi ô của Bảng 1.7 là trung vị thời gian toàn bộ của một phép tính, kể từ khi hai mảng đã có trong RAM.
+
+\bang{rrrrr}{\textbf{L} & \textbf{G = 1} & \textbf{G = 8} & \textbf{G = 32} & \textbf{G = 64}\\\hline
+32 & 160,4414 & 38,5721 & 23,3084 & 21,3909\\
+64 & 91,7110 & 28,8887 & 21,3568 & 20,2965\\
+128 & 56,9170 & 23,5847 & 20,4192 & 19,7785\\
+256 & 37,6372 & 20,9229 & 19,5548 & \textbf{19,3598}}{Bảng 1.7. Thời gian toàn bộ của 16 cấu hình GPU (ms).}
+
+Xét dòng cuối của bảng. Khi tăng từ 1 nhóm lên 8 nhóm, thời gian giảm 16,7143 ms. Khi tăng từ 32 nhóm lên 64 nhóm, thời gian chỉ giảm thêm 0,1950 ms. Ta nhận thấy mức giảm thời gian phụ thuộc vào khoảng thay đổi số nhóm.
+
+\tieu{Thời gian truyền dữ liệu và thời gian tính toán}
+Với 64 nhóm, mỗi nhóm 256 đơn vị, ta có 16.384 đơn vị công việc. Hai mảng đầu vào chiếm 2 × 16.000.000 × 4 = 128.000.000 byte. Trong khi đó, lượng dữ liệu trả về chỉ là 512 byte.
+
+\bang{lr}{\textbf{Đại lượng được ghi nhận}&\textbf{Trung vị (ms)}\\\hline
+Cấp phát bộ nhớ & 0,0309\\
+Truyền hai véc-tơ từ RAM sang GPU & 13,6760\\
+Thực hiện hàm tính toán trên GPU & 0,7199\\
+Đọc các tổng thành phần về CPU & 0,0013\\
+Gộp các tổng thành phần trên CPU & 0,0049\\\hline
+\textbf{Toàn bộ phép tính đo trên máy chủ} & \textbf{19,3598}}{Bảng 1.8. Thời gian của cấu hình có G = 64 và L = 256.}
+
+\clearpage
+\tieu{So sánh thời gian thực hiện trên CPU và GPU}
+Các trung vị thành phần của Bảng 1.8 được xác định riêng rẽ. Các sự kiện trên thiết bị cũng chưa bao quát hết thời gian điều khiển ở phía máy chủ. Vì vậy, nếu cộng các dòng thành phần rồi lấy tổng đó làm thời gian GPU thì kết quả sẽ sai lệch.
+
+\bang{rrrr}{\textbf{Số phần tử} & \textbf{C++ tuần tự} & \textbf{OpenMP} & \textbf{GPU OpenCL}\\\hline
+10.000 & \textbf{0,0081} & 0,0153 & 0,4694\\
+1.000.000 & 0,4866 & \textbf{0,4122} & 2,1133\\
+16.000.000 & 8,3982 & \textbf{4,5919} & 19,3598}{Bảng 1.9. Trung vị nhỏ nhất của từng phương án theo kích thước (ms).}
+
+Cột OpenMP ứng với 1, 4 và 4 luồng. Cột GPU lần lượt ứng với các cặp (\textit{G}, \textit{L}) bằng (8, 128), (64, 256) và (64, 256). Các giá trị được chọn trong phạm vi những cấu hình đã khảo sát. Ở 16 triệu phần tử, IQR của ba phương án lần lượt là 0,7064, 0,6052 và 1,5094 ms.
+
+\hinh{toanbo.pdf}{Hình 1.3. So sánh ba phương án ở kích thước 16 triệu phần tử.}
+
+Riêng thời gian chép dữ liệu sang GPU đã gấp gần 2,98 lần thời gian của toàn bộ phép tính trên CPU với 4 luồng. Mặc dù hàm tính toán trên GPU chỉ mất 0,7199 ms, thời gian để nhận được một kết quả từ hai véc-tơ trong RAM lại gấp khoảng 4,22 lần phương án OpenMP.
+
+Nếu hai véc-tơ đã được tạo ra trên GPU ở một công đoạn trước đó, điều kiện đầu vào sẽ thay đổi. Để trả lời câu hỏi về trường hợp này, cần có một phép đo riêng. Không thể lấy 19,3598 trừ đi 13,6760 rồi xem hiệu là kết quả thực nghiệm mới.
