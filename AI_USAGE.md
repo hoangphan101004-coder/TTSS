@@ -83,11 +83,50 @@ Phạm vi: nhánh `feat/long-cpu` (bài A2, phần CPU).
 - [x] **Kiểm chứng (AI chạy):** 110 phép đối chiếu trên slide và 43 phép đối chiếu trong PDF đều khớp tệp gốc; chương trình thử chạy trên i7-1255U, số đo không đưa vào `results/` hay slide
 - [x] **Commit liên quan:** commit cập nhật tệp này
 
+### 7. Ghép hai bản slide và đo bổ sung các phương án OpenMP
+
+- [x] **Thời gian:** 25–26/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** Claude Code (Claude Opus 5.6)
+- [x] **Mục đích:** ghép hai bản slide thành một bản hoàn chỉnh, bổ sung phần còn thiếu so với đề bài
+- [x] **Tóm tắt prompt:** so sánh và tối ưu bản slide đang dùng với một bản slide khác, bổ sung nếu còn thiếu
+- [x] **Kết quả:** slide 26 trang; chương trình `experiments/openmp_variants.cpp` so các cách lập lịch và đồng bộ, đo riêng phần đọc tệp; PDF luyện nói sửa theo slide mới
+- [x] **Phần đã sử dụng:** slide và PDF (lưu ngoài kho mã); chương trình đo do AI viết, kết quả ở `results/openmp_variants/`; không dùng số của đợt đo 25/12 trong bản slide kia vì chưa có tệp gốc
+- [ ] **Chỉnh sửa của nhóm:** Long bỏ slide về đợt đo 25/12; _Long điền thêm sau khi tự chạy lại chương trình đo và duyệt slide_
+- [x] **Kiểm chứng (AI chạy trên i7-1255U):** ba lần đo cho cùng nhận xét; mọi phương án trả đúng chỉ số của bản tuần tự; bỏ `reduction` sai 73, 53 và 59 lần trên 60.000 lần chạy, có `reduction` không sai; 211 phép đối chiếu trên slide và 49 phép trong PDF đều khớp nguồn
+- [x] **Commit liên quan:** commit cập nhật tệp này
+
+### 8. Kiểm tra báo cáo và bổ sung chương A2
+
+- [x] **Thời gian:** 27/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** Claude Code (Claude Opus 5.6)
+- [x] **Mục đích:** đối chiếu báo cáo LaTeX với đề bài, bổ sung phần A2 còn thiếu
+- [x] **Tóm tắt prompt:** kiểm tra báo cáo đã đủ chưa, viết thành checklist theo yêu cầu của thầy; bổ sung chương A2
+- [x] **Kết quả:** checklist 33 mục; chương 2 viết lại (PCAM, thuật toán, đồng bộ, môi trường, ba kích thước dữ liệu, so sánh phương án, thời gian đọc tệp); ba biểu đồ kèm script vẽ; sửa các câu về A2 ở chương 3, 4 và danh mục tài liệu
+- [x] **Phần đã sử dụng:** chữ, bảng và biểu đồ của chương 2 do AI viết, có giữ lại một số đoạn của bản báo cáo trước; mã LaTeX ở `docs/bao_cao/`; số liệu lấy từ `results/`
+- [ ] **Chỉnh sửa của nhóm:** _Long và Hoàng điền sau khi đọc và sửa báo cáo_
+- [x] **Kiểm chứng (AI chạy):** 50 phép đối chiếu bảng và số liệu của chương 2, 3, 4 với tệp gốc đều khớp; báo cáo biên dịch được bằng XeLaTeX, không tràn khung (máy thử thiếu ba gói nên thay tạm phần đầu trang, khung bìa và phông ký hiệu)
+- [x] **Commit liên quan:** commit cập nhật tệp này
+
+### 9. Soát báo cáo và đưa lên GitHub
+
+- [x] **Thời gian:** 28/12/2026
+- [x] **Người sử dụng:** Long
+- [x] **Công cụ/mô hình:** Claude Code (Claude Opus 5.6)
+- [x] **Mục đích:** soát nội dung và hình thức báo cáo trước khi nộp, đưa báo cáo lên kho mã
+- [x] **Tóm tắt prompt:** soát lại nội dung và hình thức, sau đó đưa lên GitHub
+- [x] **Kết quả:** chương 1 thêm cờ biên dịch, bảng tăng tốc, hiệu suất và IQR ở hai kích thước nhỏ; chương 2 nêu rõ chênh lệch với phiên đo 25/12 trên slide và việc dùng AI; sửa dòng lẻ, trang gần trống và khoảng cách bảng
+- [x] **Phần đã sử dụng:** các sửa đổi trên, ở `docs/bao_cao/` và `docs/Bao cao TTSS.pdf`; số liệu thêm vào chương 1 tính từ `summary.csv` của phiên `official20`
+- [ ] **Chỉnh sửa của nhóm:** _Long và Hoàng điền sau khi đọc và sửa báo cáo_
+- [x] **Kiểm chứng (AI chạy):** 110 phép đối chiếu của chương 1 và 50 phép của chương 2, 3, 4 với tệp gốc đều khớp; 1.300 chuỗi dài 0–64 byte khớp `hashlib`; xem từng trang của bản PDF 40 trang, không tràn khung (máy biên dịch thiếu ba gói nên thay tạm như mục 8)
+- [x] **Commit liên quan:** commit đưa báo cáo vào `docs/` và commit cập nhật tệp này
+
 ## Đối chiếu quy định của đề bài
 
-- [x] **Số liệu, log, trích dẫn:** không do AI bịa ra; `results/` là đầu ra chạy chương trình ngày 22/12/2026 (theo khai báo cũ của nhánh)
-- [x] **Race condition:** dữ liệu dùng chung chỉ đọc, `first` gộp bằng `reduction(min:first)`
-- [x] **Deadlock:** không dùng khoá hay `critical`
+- [x] **Số liệu, log, trích dẫn:** không do AI bịa ra; `results/` là đầu ra chạy chương trình ngày 22/12/2026 (theo khai báo cũ của nhánh), riêng `results/openmp_variants/` do Claude chạy trên laptop của Long đêm 25/12 và rạng sáng 26/12/2026
+- [x] **Race condition:** dữ liệu dùng chung chỉ đọc, `first` gộp bằng `reduction(min:first)`; `experiments/` cố ý có một bản bỏ `reduction` để minh hoạ lỗi
+- [x] **Deadlock:** chương trình chính không dùng khoá hay `critical`; `experiments/` dùng `critical` để so sánh, không lồng nhau
 - [x] **Sai số:** băm và so khớp bằng số nguyên, không có sai số dấu phẩy động
 - [x] **Rò rỉ tài nguyên:** bộ nhớ do `std::vector` quản lý, không cấp phát thủ công
 - [x] **Nguồn thuật toán:** SHA-256 theo chuẩn NIST FIPS 180-4
