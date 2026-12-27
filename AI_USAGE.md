@@ -39,4 +39,4 @@ Phạm vi: bài A2, phần CPU (nhánh `feat/long-cpu`).
 
 ## Tuyên bố
 
-Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp.
+Nhóm chịu trách nhiệm về tính đúng đắn, bản quyền, số liệu thực nghiệm và mọi nội dung đã nộp..
