@@ -1,6 +1,6 @@
 # Khai báo sử dụng AI
 
-Phạm vi: nhánh `feat/long-cpu` (bài A2, phần CPU).
+Phạm vi: nhánh `cpu`, tên cũ `feat/long-cpu` đến 28/12/2026 (bài A2, phần CPU).
 Ô `[x]` là mục đã có căn cứ trong kho mã hoặc nhật ký. Ô `[ ]` là mục thành viên phải tự điền hoặc xác nhận.
 
 ## Lịch sử
