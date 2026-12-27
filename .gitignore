@@ -1,6 +1,7 @@
 # San pham bien dich
 dict_attack
 dict_attack.exe
+openmp_variants.exe
 *.o
 *.obj
 
