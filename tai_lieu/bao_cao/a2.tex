@@ -33,7 +33,7 @@ Khi tìm kiếm, cả ba mảng chỉ được đọc. Nhiều luồng có thể
 
 \muc{Hàm băm SHA-256}
 \tieu{Các bước tính một mã băm}
-SHA-256 biến một chuỗi có độ dài bất kỳ thành một mã dài 256 bit. Chương trình cài đặt hàm này theo chuẩn FIPS 180-4 [7], không dùng thư viện ngoài. Với một ứng viên trong bài, quá trình tính gồm bốn bước.
+SHA-256 biến một chuỗi có độ dài bất kỳ thành một mã dài 256 bit. Chương trình cài đặt hàm này theo chuẩn FIPS 180-4 [5], không dùng thư viện ngoài. Với một ứng viên trong bài, quá trình tính gồm bốn bước.
 
 \dong{Đệm.}{Nối byte 0x80 vào sau chuỗi, chèn các bit 0 rồi ghi độ dài của chuỗi vào 8 byte cuối.}
 \dong{Tạo khối.}{Sau khi đệm, ta có 64 byte, tức một khối 512 bit. Khối này được chia thành 16 từ, mỗi từ 32 bit.}
@@ -48,7 +48,7 @@ Với giới hạn trên, mọi ứng viên đều cần đúng 64 vòng trộn,
 Từ mã băm, ta không có cách tính ngược đơn giản để tìm lại chuỗi ban đầu. Vì vậy, chương trình phải băm lần lượt từng ứng viên rồi so sánh với mã đích.
 
 \muc{Thiết kế thuật toán theo phương pháp PCAM}
-Nhóm áp dụng bốn bước của Ian Foster [3] như ở bài A1. Để minh họa, ta xét một từ điển có 12 ứng viên, trong đó ứng viên ở vị trí 7 trùng với mã đích, và chương trình chạy với 4 luồng.
+Nhóm áp dụng bốn bước của Ian Foster [1] như ở bài A1. Để minh họa, ta xét một từ điển có 12 ứng viên, trong đó ứng viên ở vị trí 7 trùng với mã đích, và chương trình chạy với 4 luồng.
 
 \tieu{Phân chia công việc (Partitioning)}
 Nhóm phân chia theo dữ liệu. Việc băm và so sánh một ứng viên là một công việc. Mã băm của ứng viên thứ 5 không phụ thuộc vào ứng viên thứ 6, nên hai công việc này có thể thực hiện đồng thời. Với ví dụ trên, ta có 12 công việc độc lập.
@@ -77,7 +77,7 @@ Ta khởi tạo \textit{first} bằng giá trị lớn nhất của kiểu số 
 Chương trình luôn duyệt hết từ điển, kể cả khi đã tìm thấy đáp số. Cách làm này giữ cho khối lượng tính toán cố định giữa các lần đo.
 
 \tieu{Thuật toán song song sử dụng OpenMP}
-Bản song song dùng cùng vòng lặp và cùng hàm băm với bản tuần tự. Đoạn mã dưới đây được rút gọn từ tệp \textit{src/dict\_attack.cpp} [2].
+Bản song song dùng cùng vòng lặp và cùng hàm băm với bản tuần tự. Đoạn mã dưới đây được rút gọn từ tệp \textit{src/dict\_attack.cpp}.
 
 \par\noindent\begin{minipage}{\linewidth}\co{11}{15}
 \begin{verbatim}
@@ -93,7 +93,7 @@ for (long long i = 0; i < n; ++i)
 \dong{parallel for}{tạo một nhóm luồng rồi chia các vòng lặp cho chúng. Khi mọi luồng đã làm xong, chương trình mới thực hiện câu lệnh tiếp theo.}
 \dong{num\_threads(threads)}{xác định số luồng \textit{p}. Trong thực nghiệm, nhóm thay đổi giá trị này từ 1 đến 20.}
 \dong{schedule(static)}{chia sẵn \textit{N} vòng lặp thành \textit{p} khối liên tiếp gần bằng nhau.}
-\dong{reduction(min:first)}{tạo cho mỗi luồng một bản \textit{first} riêng, khởi đầu bằng giá trị lớn nhất. Cuối vòng lặp, các bản này được gộp bằng phép lấy số nhỏ nhất [4].}
+\dong{reduction(min:first)}{tạo cho mỗi luồng một bản \textit{first} riêng, khởi đầu bằng giá trị lớn nhất. Cuối vòng lặp, các bản này được gộp bằng phép lấy số nhỏ nhất [2].}
 
 Từ điển và mã đích là dữ liệu dùng chung, chỉ đọc. Biến đếm \textit{i}, mã băm vừa tính và bản \textit{first} là dữ liệu riêng của từng luồng.
 
@@ -106,18 +106,18 @@ Giả sử ta bỏ \textit{reduction} và để mọi luồng cùng ghi vào m�
 3 & Ghi 63 & & 63\\
 4 & & Ghi 127 & 127}{Bảng 2.3. Một thứ tự thực hiện làm mất kết quả đúng.}
 
-Đáp số đúng là 63, nhưng luồng B đã ghi đè lên vì nó so sánh với giá trị cũ. Để kiểm tra, nhóm cho chạy một từ điển nhỏ gồm 512 từ, trong đó có 8 từ trùng mã đích, với 8 luồng. Qua ba đợt, mỗi đợt 60.000 lần, bản bỏ \textit{reduction} cho kết quả sai 73, 53 và 59 lần. Bản có \textit{reduction} không sai lần nào [2].
+Đáp số đúng là 63, nhưng luồng B đã ghi đè lên vì nó so sánh với giá trị cũ. Để kiểm tra, nhóm cho chạy một từ điển nhỏ gồm 512 từ, trong đó có 8 từ trùng mã đích, với 8 luồng. Qua ba đợt, mỗi đợt 60.000 lần, bản bỏ \textit{reduction} cho kết quả sai 73, 53 và 59 lần. Bản có \textit{reduction} không sai lần nào.
 
 OpenMP có ba cách thường dùng để tránh lỗi trên.
 
 \dong{critical}{chỉ cho một luồng đi vào đoạn mã tại một thời điểm. Kết quả đúng, nhưng nếu đặt ở mọi vòng lặp thì các luồng phải chờ nhau.}
-\dong{atomic}{bảo đảm một thao tác cập nhật bộ nhớ được thực hiện trọn vẹn. Dạng so sánh rồi cập nhật, cần cho phép lấy số nhỏ nhất, được bổ sung từ OpenMP 5.1 [8].}
+\dong{atomic}{bảo đảm một thao tác cập nhật bộ nhớ được thực hiện trọn vẹn. Dạng so sánh rồi cập nhật, cần cho phép lấy số nhỏ nhất, được bổ sung từ OpenMP 5.1 [6].}
 \dong{reduction}{cho mỗi luồng ghi vào bản riêng và chỉ gộp một lần ở cuối. Trong vòng lặp, các luồng không phải chờ nhau. Nhóm chọn cách này.}
 
 Chương trình chính không dùng khóa nên không có tình huống các luồng chờ khóa của nhau. Phép băm và phép so sánh đều thực hiện trên số nguyên, vì vậy bài A2 không có sai số làm tròn.
 
 \tieu{Cách chia vòng lặp cho các luồng}
-Mệnh đề \textit{schedule} quyết định vòng lặp nào do luồng nào thực hiện [4]. Nhóm xét ba kiểu chia.
+Mệnh đề \textit{schedule} quyết định vòng lặp nào do luồng nào thực hiện [2]. Nhóm xét ba kiểu chia.
 
 \bang{lll}{\textbf{Kiểu chia} & \textbf{Cách thực hiện} & \textbf{Chi phí cần chú ý}\\\hline
 static & Chia sẵn trước khi chạy & Chờ luồng chậm nhất\\
@@ -128,7 +128,7 @@ Vì mọi ứng viên đều cần 64 vòng trộn, nhóm chọn \textit{static}
 
 \muc{Tổ chức thực nghiệm}
 \tieu{Môi trường phần cứng và phần mềm}
-Kết quả theo số luồng và theo kích thước dữ liệu được đo trên máy thứ nhất, trong phiên \textit{openmp-20261222}. Việc so sánh các phương án cài đặt và đo thời gian đọc tệp được thực hiện trên máy thứ hai, đêm 25 và rạng sáng 26/12/2026 [2].
+Kết quả theo số luồng và theo kích thước dữ liệu được đo trên máy thứ nhất, trong phiên \textit{openmp-20261222}. Việc so sánh các phương án cài đặt và đo thời gian đọc tệp được thực hiện trên máy thứ hai, đêm 25 và rạng sáng 26/12/2026.
 
 \bang{lll}{\textbf{Thành phần} & \textbf{Máy thứ nhất} & \textbf{Máy thứ hai}\\\hline
 Bộ xử lý & Intel Core i7-13650HX & Intel Core i7-1255U\\
@@ -155,7 +155,7 @@ Một thí nghiệm như trên không cung cấp thông tin về tần suất ng
 Gọi \duoi{T}{tt} là thời gian của chương trình tuần tự và \duoi{T}{p} là thời gian của chương trình OpenMP sử dụng \textit{p} luồng. Ở bài A2, nhóm lấy chương trình tuần tự riêng làm mốc so sánh. Khi đó
 \congthuc{\textit{S}(\textit{p}) = \duoi{T}{tt} / \duoi{T}{p},\qquad \textit{E}(\textit{p}) = \textit{S}(\textit{p}) / \textit{p}.}{7}
 
-Khi xét cả phần không thể chạy song song, chẳng hạn đọc tệp, ta dùng định luật Amdahl [9]. Gọi \textit{f} là tỷ lệ thời gian của phần song song hóa được trong bản tuần tự. Hệ số tăng tốc của cả chương trình bị chặn bởi
+Khi xét cả phần không thể chạy song song, chẳng hạn đọc tệp, ta dùng định luật Amdahl [7]. Gọi \textit{f} là tỷ lệ thời gian của phần song song hóa được trong bản tuần tự. Hệ số tăng tốc của cả chương trình bị chặn bởi
 \congthuc{\textit{S}(\textit{p}) \nhohon{} 1 / ((1 − \textit{f}) + \textit{f} / \textit{p}) < 1 / (1 − \textit{f}).}{8}
 
 \muc{Kết quả thực nghiệm}
@@ -168,7 +168,7 @@ Tiếp theo, nhóm đặt sẵn đáp số vào một từ điển có 100.000 �
 Đầu từ điển & 0 & 0\\
 Giữa từ điển & 50.000 & 50.000\\
 Cuối từ điển & 99.999 & 99.999\\
-Không có trong từ điển & Không tìm thấy & Không tìm thấy}{Bảng 2.6. Đáp số chương trình trả về theo vị trí của mã đích [2].}
+Không có trong từ điển & Không tìm thấy & Không tìm thấy}{Bảng 2.6. Đáp số chương trình trả về theo vị trí của mã đích.}
 
 Trong các phép đo thời gian, đáp số của mọi mức từ 1 đến 20 luồng cũng trùng với bản tuần tự. Kết quả này kiểm chứng các trường hợp đã thử. Tính đúng đắn trong trường hợp tổng quát dựa trên lập luận ở mục 2.3, vì mỗi ứng viên được xử lý đúng một lần và phép lấy số nhỏ nhất không phụ thuộc thứ tự gộp.
 
@@ -184,7 +184,7 @@ OpenMP, 6 luồng & 47,350 & 21,1 & 4,122 & 68,7\%\\
 OpenMP, 8 luồng & 38,153 & 26,2 & 5,116 & 63,9\%\\
 OpenMP, 12 luồng & 30,724 & 32,5 & 6,353 & 52,9\%\\
 OpenMP, 16 luồng & 25,877 & 38,6 & 7,542 & 47,1\%\\
-OpenMP, 20 luồng & \textbf{23,108} & \textbf{43,3} & \textbf{8,446} & 42,2\%}{Bảng 2.7. Kết quả theo số luồng với một triệu ứng viên [2].}
+OpenMP, 20 luồng & \textbf{23,108} & \textbf{43,3} & \textbf{8,446} & 42,2\%}{Bảng 2.7. Kết quả theo số luồng với một triệu ứng viên.}
 
 \hinh{a2_tangtoc.pdf}{Hình 2.1. Hệ số tăng tốc theo số luồng. Nét đứt là mức lý tưởng.}
 
@@ -205,12 +205,12 @@ Nhóm giữ nguyên cách sinh dữ liệu và thay đổi số ứng viên. Ph�
 \bang{rrrrr}{\textbf{Số ứng viên} & \textbf{Tuần tự} & \textbf{1 luồng} & \textbf{2 luồng} & \textbf{4 luồng}\\\hline
 1.000 & 0,192 & 0,201 & 0,223 & \textbf{0,159}\\
 100.000 & 19,499 & 20,694 & 10,752 & \textbf{5,924}\\
-1.000.000 & 195,680 & 209,084 & 108,076 & \textbf{55,429}}{Bảng 2.8. Trung vị thời gian theo số ứng viên (ms) [2].}
+1.000.000 & 195,680 & 209,084 & 108,076 & \textbf{55,429}}{Bảng 2.8. Trung vị thời gian theo số ứng viên (ms).}
 
 \bang{rrrrr}{\textbf{Số ứng viên} & \textbf{S(2)} & \textbf{E(2)} & \textbf{S(4)} & \textbf{E(4)}\\\hline
 1.000 & 0,859 & 42,9\% & 1,206 & 30,1\%\\
 100.000 & 1,813 & 90,7\% & 3,291 & 82,3\%\\
-1.000.000 & 1,811 & 90,5\% & 3,530 & 88,3\%}{Bảng 2.9. Hệ số tăng tốc và hiệu suất theo số ứng viên [2].}
+1.000.000 & 1,811 & 90,5\% & 3,530 & 88,3\%}{Bảng 2.9. Hệ số tăng tốc và hiệu suất theo số ứng viên.}
 
 Với 1.000 ứng viên, bản 2 luồng chậm hơn bản tuần tự. Nếu chia đều, mỗi luồng chỉ cần 0,192 / 2 = 0,096 ms, nhưng thời gian đo được là 0,223 ms. Phần chênh lệch 0,127 ms có thể xem là chi phí đánh thức và đồng bộ các luồng. Chi phí này lớn hơn cả phần việc của một luồng.
 
@@ -226,7 +226,7 @@ dynamic, khối 1.024 & \textbf{50,9} & 47,7 – 53,6 & 3,3 & \textbf{4,32}\\
 guided & 52,5 & 49,6 – 54,7 & 2,5 & 4,19\\
 dynamic, khối 1 & 297,1 & 292,7 – 299,0 & 2,8 & 0,74\\
 critical khi khớp & 53,4 & 51,3 – 62,6 & 5,2 & 4,12\\
-critical mọi vòng & 209,3 & 198,4 – 212,0 & 4,1 & 1,05}{Bảng 2.10. Các phương án với 8 luồng trên máy thứ hai (ms) [2].}
+critical mọi vòng & 209,3 & 198,4 – 212,0 & 4,1 & 1,05}{Bảng 2.10. Các phương án với 8 luồng trên máy thứ hai (ms).}
 
 \hinh{a2_phuongan.pdf}{Hình 2.2. Các phương án với 8 luồng. Màu đỏ là hai phương án gần như không tăng tốc hoặc chậm hơn bản tuần tự.}
 
@@ -237,7 +237,7 @@ critical mọi vòng & 209,3 & 198,4 – 212,0 & 4,1 & 1,05}{Bảng 2.10. Các p
 static & 2,78 & 4,04 & 5,24\\
 dynamic, khối 1.024 & 2,80 & 4,32 & 5,55\\
 guided & 2,47 & 4,19 & 5,49\\
-dynamic, khối 1 & 0,87 & 0,74 & 0,67}{Bảng 2.11. Hệ số tăng tốc của các kiểu chia việc trên máy thứ hai [2].}
+dynamic, khối 1 & 0,87 & 0,74 & 0,67}{Bảng 2.11. Hệ số tăng tốc của các kiểu chia việc trên máy thứ hai.}
 
 Nhóm đo lặp lại thí nghiệm này thêm hai lần. Ở 8 và 12 luồng, \textit{dynamic} khối 1.024 và \textit{guided} có trung vị thấp hơn \textit{static} từ 2,4\% đến 11,9\% trong cả ba lần đo. Kết quả này phù hợp với nhận xét rằng các nhân không nhanh như nhau, vì luồng chạy nhanh được nhận thêm việc. Riêng \textit{dynamic} khối 1 ở 4 luồng dao động khá nhiều, hệ số tăng tốc của ba lần đo lần lượt là 0,87, 0,93 và 1,24.
 
@@ -250,7 +250,7 @@ Các bảng trên chỉ tính thời gian tìm kiếm. Trên máy thứ hai, nh�
 Tuần tự & 112,6 & 220,0 & 332,5 & 1,00\\
 static, 4 luồng & 112,6 & 79,2 & 191,8 & 1,73\\
 static, 8 luồng & 112,6 & 54,5 & 167,0 & 1,99\\
-static, 12 luồng & 112,6 & 42,0 & 154,6 & 2,15}{Bảng 2.12. Thời gian theo phạm vi với một triệu ứng viên (ms) [2].}
+static, 12 luồng & 112,6 & 42,0 & 154,6 & 2,15}{Bảng 2.12. Thời gian theo phạm vi với một triệu ứng viên (ms).}
 
 \hinh{a2_phamvi.pdf}{Hình 2.3. Phần tìm kiếm giảm theo số luồng, phần đọc tệp giữ nguyên.}
 
@@ -265,12 +265,12 @@ Phiên đo ngày 22/12 trên máy thứ nhất chỉ lưu trung vị của 7 lư
 Đợt đo trên máy thứ hai lưu đủ từng lượt. Ở 8 luồng, kiểu \textit{static} có IQR bằng 2,0 ms, tức khoảng 3,6\% trung vị. Ở 12 luồng, IQR tăng lên 7,3 ms, tức khoảng 17,3\%. Khi chương trình chiếm hết 12 luồng phần cứng, các tác vụ khác của hệ điều hành có thể làm một lượt đo kéo dài hơn. Vì vậy, khi hai phương án có trung vị gần nhau, nhóm dựa vào cả ba lần đo chứ không chỉ một lần.
 
 \tieu{Chênh lệch giữa các phiên đo}
-Trên máy thứ nhất, nhóm còn một phiên đo khác vào ngày 25/12/2026. Bài trình bày của nhóm ghi thời gian tuần tự của phiên đó là 399 ms, gấp khoảng 2,04 lần giá trị 195,174 ms ở Bảng 2.7 [10]. Hệ số tăng tốc lớn nhất của phiên đó là 10,9 lần với 16 luồng, khác với 8,45 lần với 20 luồng ở Bảng 2.7. Số liệu từng lượt của phiên này chưa có trong kho mã. Nhóm chưa có căn cứ để kiểm tra nên không dùng phiên này để tính các kết quả trong chương.
+Trên máy thứ nhất, nhóm còn một phiên đo khác vào ngày 25/12/2026. Bài trình bày của nhóm ghi thời gian tuần tự của phiên đó là 399 ms, gấp khoảng 2,04 lần giá trị 195,174 ms ở Bảng 2.7. Hệ số tăng tốc lớn nhất của phiên đó là 10,9 lần với 16 luồng, khác với 8,45 lần với 20 luồng ở Bảng 2.7. Số liệu từng lượt của phiên này chưa có trong kho mã. Nhóm chưa có căn cứ để kiểm tra nên không dùng phiên này để tính các kết quả trong chương.
 
 Sự khác nhau trên cho thấy số mili giây phụ thuộc vào trạng thái của máy tại thời điểm đo. Nhóm chưa ghi nhiệt độ, xung nhịp và tải nền nên chưa xác định được nguyên nhân. Vì vậy, mọi hệ số tăng tốc trong chương đều được tính từ hai số đo của cùng một phiên.
 
 \tieu{Phiên bản trên GPU}
-Ngoài bản OpenMP, nhóm có một bản OpenCL chạy trên GPU NVIDIA GeForce RTX 4050 Laptop. Hồ sơ của bản này ghi nhận 21 cấu hình với 147 lượt đo chính thức, tất cả đều cho đáp số đúng [11]. Tuy nhiên, thời gian của từng lượt chưa được công bố. Vì vậy, chương này chỉ đánh giá bản chạy trên CPU và chưa so sánh tốc độ giữa CPU và GPU.
+Ngoài bản OpenMP, nhóm có một bản OpenCL chạy trên GPU NVIDIA GeForce RTX 4050 Laptop. Hồ sơ của bản này ghi nhận 21 cấu hình với 147 lượt đo chính thức, tất cả đều cho đáp số đúng. Tuy nhiên, thời gian của từng lượt chưa được công bố. Vì vậy, chương này chỉ đánh giá bản chạy trên CPU và chưa so sánh tốc độ giữa CPU và GPU.
 
 \muc{Ý nghĩa của kết quả đối với an toàn thông tin}
 \tieu{Giới hạn của mô hình mô phỏng}
@@ -279,7 +279,7 @@ Thời gian của chương trình và mức độ an toàn của một cơ chế
 Chẳng hạn, nếu một người dùng chọn mật khẩu trùng với tên đăng nhập thì rủi ro xuất phát từ cách lựa chọn thông tin bí mật. Ngược lại, một hệ thống có thể gặp rủi ro do lưu trữ thông tin xác thực không phù hợp, ngay cả khi người dùng đã chọn một mật khẩu khó đoán.
 
 \tieu{Một số biện pháp bảo vệ}
-Theo hướng dẫn về xác thực của NIST [6], có thể xem xét việc bảo vệ mật khẩu ở các giai đoạn sau.
+Theo hướng dẫn về xác thực của NIST [4], có thể xem xét việc bảo vệ mật khẩu ở các giai đoạn sau.
 
 \dong{Khi thiết lập mật khẩu,}{hệ thống cần đối chiếu mật khẩu dự kiến với danh sách các giá trị phổ biến hoặc đã bị lộ. Việc này giúp hạn chế những lựa chọn dễ đoán ngay từ thời điểm tạo tài khoản.}
 \dong{Khi lưu trữ,}{hệ thống cần dùng cơ chế băm chuyên dụng cho mật khẩu, kèm giá trị ngẫu nhiên riêng (\textit{salt}) và tham số chi phí thích hợp. Việc chỉ lưu giá trị SHA-256 trực tiếp của mật khẩu không đáp ứng đầy đủ yêu cầu nêu trên.}
@@ -287,4 +287,4 @@ Theo hướng dẫn về xác thực của NIST [6], có thể xem xét việc b
 
 Từ các nhận xét trên, nhóm giới hạn kết luận của bài A2 ở mức tăng tốc và hiệu suất quan sát được trên CPU. Bộ số liệu hiện có không chứa thông tin để ước lượng thời gian xâm nhập một tài khoản hay đánh giá độ an toàn của một dịch vụ cụ thể.
 
-Mã nguồn của phần CPU, phần viết và các biểu đồ của chương này được thực hiện với sự hỗ trợ của công cụ AI. Mã nguồn, số liệu và khai báo sử dụng AI trong tệp AI\_USAGE.md được lưu trên nhánh \textit{feat/long-cpu} của kho mã [2].
+Mã nguồn của phần CPU, phần viết và các biểu đồ của chương này được thực hiện với sự hỗ trợ của công cụ AI. Mã nguồn, số liệu và khai báo sử dụng AI trong tệp AI\_USAGE.md được lưu trên nhánh \textit{feat/long-cpu} của \href{https://github.com/hoangphan101004-coder/TTSS/tree/feat/long-cpu}{\underline{kho mã trên GitHub}}.

@@ -14,7 +14,7 @@ Nếu ta giao hai tích đầu cho một luồng và tích cuối cho một lu�
 \dong{Đầu vào.}{Hai mảng một chiều có cùng số phần tử, lưu liên tiếp trong bộ nhớ. Mỗi phần tử chiếm 4 byte, được biểu diễn theo kiểu số thực dấu phẩy động có độ chính xác đơn (Float32).}
 \dong{Đầu ra.}{Một số thực có độ chính xác kép (Float64). Chương trình chuyển từng thừa số sang dạng này trước khi nhân và cộng dồn.}
 
-Trong bài toán A1, nhóm xét trường hợp hai mảng đã có sẵn trong bộ nhớ chính của máy tính. Phép tính kết thúc khi chương trình phía máy chủ nhận được giá trị \textit{S}. Quy ước này được áp dụng cho cả CPU và GPU [1].
+Trong bài toán A1, nhóm xét trường hợp hai mảng đã có sẵn trong bộ nhớ chính của máy tính. Phép tính kết thúc khi chương trình phía máy chủ nhận được giá trị \textit{S}. Quy ước này được áp dụng cho cả CPU và GPU.
 
 \clearpage
 \muc{Sinh dữ liệu và xác định kết quả đúng}
@@ -32,13 +32,13 @@ Từ (3), ta có thể cộng các tích nguyên bằng biến số nguyên 64 b
 \bang{rrr}{\textbf{Số phần tử} & \textbf{Hạt giống} & \textbf{Giá trị tham chiếu}\\\hline
 10.000 & 20.237.051 & −32,03125\\
 1.000.000 & 21.227.051 & −134,25390625\\
-16.000.000 & 36.227.051 & −821,7109375}{Bảng 1.1. Dữ liệu của phiên đo ngày 20/12/2026 [1].}
+16.000.000 & 36.227.051 & −821,7109375}{Bảng 1.1. Dữ liệu của phiên đo ngày 20/12/2026.}
 
 Giá trị tuyệt đối của một tích nguyên không vượt quá 256. Với bộ dữ liệu lớn nhất, tổng các trị tuyệt đối không vượt quá 4.096.000.000. Giới hạn này vượt miền số nguyên 32 bit có dấu. Biến tích lũy 64 bit đủ để chứa tổng trong mọi trường hợp đã nêu.
 
 \clearpage
 \muc{Thiết kế thuật toán theo phương pháp PCAM}
-Theo phương pháp của Ian Foster [3], quá trình thiết kế thuật toán song song gồm bốn bước. Với bài toán tích vô hướng, có thể thấy rõ vai trò của từng bước khi xét cách phân chia một dãy gồm 12 phần tử.
+Theo phương pháp của Ian Foster [1], quá trình thiết kế thuật toán song song gồm bốn bước. Với bài toán tích vô hướng, có thể thấy rõ vai trò của từng bước khi xét cách phân chia một dãy gồm 12 phần tử.
 
 \tieu{Phân chia công việc (Partitioning)}
 Xét 12 phép nhân tương ứng với các chỉ số từ 0 đến 11. Giá trị của tích ở vị trí thứ 5 chỉ phụ thuộc vào hai phần tử cùng chỉ số của \textbf{A} và \textbf{B}. Vì vậy, phép nhân này có thể tiến hành đồng thời với phép nhân ở vị trí thứ 6. Ban đầu ta có 12 công việc độc lập.
@@ -60,7 +60,7 @@ Cùng xuất phát từ công thức (2), hai phương án có cách truy cập 
 Ta khởi tạo biến tổng bằng 0 và duyệt từ phần tử đầu tiên đến phần tử cuối cùng. Sau \textit{k} vòng lặp, biến tổng chứa tổng của \textit{k} tích đầu. Mỗi lần lặp kế tiếp bổ sung đúng một tích, nên khi \textit{k} = \textit{N}, biến tổng nhận giá trị trong (2). Thời gian thực hiện có bậc O(\textit{N}) và bộ nhớ phụ có bậc O(1).
 
 \tieu{Thuật toán song song sử dụng OpenMP}
-Gọi \textit{p} là số luồng thực tế, \textit{t} là số thứ tự của luồng, bắt đầu từ 0. Đặt \duoi{q}{t} bằng phần nguyên của \textit{Nt}/\textit{p}. Luồng \textit{t} nhận các chỉ số thuộc đoạn nửa kín [\duoi{q}{t}, \duoi{q}{t+1}). Chương trình thực hiện phép chia nguyên trực tiếp trong vùng song song [1].
+Gọi \textit{p} là số luồng thực tế, \textit{t} là số thứ tự của luồng, bắt đầu từ 0. Đặt \duoi{q}{t} bằng phần nguyên của \textit{Nt}/\textit{p}. Luồng \textit{t} nhận các chỉ số thuộc đoạn nửa kín [\duoi{q}{t}, \duoi{q}{t+1}). Chương trình thực hiện phép chia nguyên trực tiếp trong vùng song song.
 
 Để xét trường hợp \textit{N} không chia hết cho \textit{p}, ta lấy \textit{N} = 10, \textit{p} = 4. Các mốc phân chia lần lượt là 0, 2, 5, 7 và 10.
 
@@ -72,7 +72,7 @@ Gọi \textit{p} là số luồng thực tế, \textit{t} là số thứ tự c�
 
 Cận trên của đoạn trước là cận dưới của đoạn sau. Do cận trên bị loại khỏi đoạn trước, mỗi chỉ số chỉ xuất hiện một lần. Mặt khác, \duoi{q}{0} = 0 và \duoi{q}{p} = \textit{N}, nên không có phần tử nào bị bỏ sót.
 
-Phép gộp tổng được thực hiện bằng mệnh đề \textit{reduction(+:total)} của OpenMP [4]. Trong mã A1, nhóm tự tính hai cận của vòng lặp theo số luồng thực tế. Vì vậy, cách chia ở Bảng 1.2 được xác định ngay trong chương trình.
+Phép gộp tổng được thực hiện bằng mệnh đề \textit{reduction(+:total)} của OpenMP [2]. Trong mã A1, nhóm tự tính hai cận của vòng lặp theo số luồng thực tế. Vì vậy, cách chia ở Bảng 1.2 được xác định ngay trong chương trình.
 
 \clearpage
 \muc{Cài đặt chương trình trên GPU}
@@ -87,14 +87,14 @@ Theo phép chia có dư cho \textit{W}, mỗi chỉ số có duy nhất một s�
 Giả sử bốn tổng cục bộ có giá trị 2, 5, 3 và 6. Trong lần gộp thứ nhất, ta cộng phần tử thứ nhất với phần tử thứ ba, phần tử thứ hai với phần tử thứ tư. Trong lần gộp tiếp theo, ta cộng hai kết quả vừa thu được.
 \hang{(2,\;5,\;3,\;6)\qquad thành \qquad (5,\;11)\qquad rồi thành \qquad 16.}
 
-Các kết quả trung gian được lưu trong bộ nhớ cục bộ của nhóm. Giữa hai lần gộp có một điểm đồng bộ để các giá trị cần dùng đã được ghi xong [5]. Đơn vị không có phần tử đầu vào vẫn đóng góp giá trị 0 và tham gia đồng bộ.
+Các kết quả trung gian được lưu trong bộ nhớ cục bộ của nhóm. Giữa hai lần gộp có một điểm đồng bộ để các giá trị cần dùng đã được ghi xong [3]. Đơn vị không có phần tử đầu vào vẫn đóng góp giá trị 0 và tham gia đồng bộ.
 
 Với \textit{L} = 256, sau 8 lần gộp ta thu được một tổng cho mỗi nhóm. Nếu có 64 nhóm thì CPU chỉ cần nhận 64 số Float64, tương ứng với 512 byte. Chương trình dùng hàm \textit{math.fsum} để cộng các tổng này và trả về kết quả.
 
 \clearpage
 \muc{Tổ chức thực nghiệm}
 \tieu{Môi trường phần cứng và phần mềm}
-Các thông số dưới đây được trích từ tệp ghi nhận môi trường của phiên \textit{official20}. Cả chương trình tuần tự và chương trình song song đều được gọi từ cùng một chương trình điều khiển bằng Python [1].
+Các thông số dưới đây được trích từ tệp ghi nhận môi trường của phiên \textit{official20}. Cả chương trình tuần tự và chương trình song song đều được gọi từ cùng một chương trình điều khiển bằng Python.
 
 \bang{ll}{\textbf{Thành phần}&\textbf{Thông số}\\\hline
 Bộ xử lý trung tâm & Intel Core i7-13650HX, 14 nhân, 20 luồng\\
@@ -105,7 +105,7 @@ Chương trình CPU & C++, GCC 16.2.0, OpenMP\\
 Chương trình GPU & OpenCL C 1.2, trình điều khiển 617.71\\
 Điều khiển phép đo & Python 3.12.10, NumPy 2.3.5}{Bảng 1.3. Cấu hình máy tính dùng trong thực nghiệm A1.}
 
-Chương trình CPU được biên dịch với các cờ \textit{-O3 -fno-fast-math \mbox{-ffp-contract=off} -fopenmp}. Hai cờ ở giữa giữ nguyên thứ tự các phép tính số thực. Chương trình GPU dùng cờ \textit{-cl-std=CL1.2} [1].
+Chương trình CPU được biên dịch với các cờ \textit{-O3 -fno-fast-math \mbox{-ffp-contract=off} -fopenmp}. Hai cờ ở giữa giữ nguyên thứ tự các phép tính số thực. Chương trình GPU dùng cờ \textit{-cl-std=CL1.2}.
 
 \tieu{Các phương án được khảo sát}
 Ở mỗi kích thước, nhóm xét ba chương trình đối chiếu gồm Python tuần tự, NumPy và C++ tuần tự. Bản NumPy tạo mảng tích ở độ chính xác kép trước khi lấy tổng. Bản C++ cộng dồn trực tiếp trong một vòng lặp. Hai cách tổ chức này có nhu cầu bộ nhớ khác nhau.

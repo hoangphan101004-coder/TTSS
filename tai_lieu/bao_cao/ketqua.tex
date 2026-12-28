@@ -1,7 +1,7 @@
 \clearpage
 \muc{Kết quả thực nghiệm trên CPU}
 \tieu{Kiểm tra kết quả tính toán}
-Đối với mỗi bản ghi, nhóm lấy trị tuyệt đối của hiệu giữa kết quả tính được và giá trị tham chiếu ở Bảng 1.1. Qua đối chiếu tệp dữ liệu gốc, cả 1.080 bản ghi đều có sai số tuyệt đối bằng 0. Ở các lượt chạy OpenMP, số luồng thực tế cũng trùng với số luồng yêu cầu [1].
+Đối với mỗi bản ghi, nhóm lấy trị tuyệt đối của hiệu giữa kết quả tính được và giá trị tham chiếu ở Bảng 1.1. Qua đối chiếu tệp dữ liệu gốc, cả 1.080 bản ghi đều có sai số tuyệt đối bằng 0. Ở các lượt chạy OpenMP, số luồng thực tế cũng trùng với số luồng yêu cầu.
 
 Kết quả trên có thể giải thích trực tiếp từ cách sinh dữ liệu. Mỗi tích là một bội của 1/256, có thể biểu diễn hữu hạn trong hệ nhị phân. Trị tuyệt đối của tử số trong mọi tổng thành phần đều bị chặn bởi 4.096.000.000, nhỏ hơn 2\textsuperscript{53}. Với độ chính xác kép, các phép cộng trong trường hợp này vẫn giữ được giá trị chính xác.
 
