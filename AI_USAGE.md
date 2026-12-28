@@ -22,7 +22,7 @@ Phạm vi: bài A2, phần CPU (nhánh `feat/long-cpu`).
 - **Công cụ:** ChatGPT (bản Python, đã gỡ), Claude Opus 4.8 (bản C++ OpenMP), Claude Opus 5.6 (chương trình so sánh phương án)
 - **Mục đích:** viết bản tuần tự, bản song song và script đo
 - **Prompt chính:** viết mã kèm hướng dẫn kiểm tra; bổ sung phần so sánh các phương án OpenMP
-- **Phần đã sử dụng:** phần lớn mã trong `src/`, `experiments/`, script biên dịch và đo, tài liệu trong `docs/`
+- **Phần đã sử dụng:** phần lớn mã trong `src/`, `experiments/`, script biên dịch và đo, tài liệu trong `tai_lieu/`
 - **Chỉnh sửa của nhóm:** thay bản Python bằng bản C++ OpenMP
 - **Kiểm chứng:** đáp số trùng bản tuần tự; 1.300 chuỗi khớp `hashlib`; tránh race condition bằng `reduction(min:first)`; không dùng khoá nên không có deadlock; tính trên số nguyên nên không có sai số; bộ nhớ do `std::vector` quản lý
 

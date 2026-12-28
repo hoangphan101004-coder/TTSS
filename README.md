@@ -3,7 +3,7 @@
 Bài A2: cho một từ điển ứng viên và một mã băm đích, tìm chỉ số nhỏ nhất của ứng
 viên có `SHA-256` bằng mã đích. Bản tuần tự làm mốc; bản song song dùng **OpenMP**
 (nhiều luồng chia sẻ bộ nhớ trên CPU). Mọi số liệu trong tài liệu là **kết quả đo
-thật**, sinh bằng cách chạy chương trình trên máy mô tả ở [docs/environment.md](docs/environment.md);
+thật**, sinh bằng cách chạy chương trình trên máy mô tả ở [tai_lieu/environment.md](tai_lieu/environment.md);
 không có số liệu hay log nào do AI bịa ra, biểu đồ vẽ từ số liệu đo (xem [AI_USAGE.md](AI_USAGE.md)).
 
 ## Bài toán
@@ -15,7 +15,7 @@ i* = min { i : SHA256(c_i) = t }
 ```
 
 Ứng viên là chuỗi ASCII 0–55 byte, lưu mỗi dòng một chuỗi JSON (JSONL). Chi tiết ở
-[docs/specification.md](docs/specification.md).
+[tai_lieu/specification.md](tai_lieu/specification.md).
 
 ## Cấu trúc
 
@@ -28,8 +28,8 @@ i* = min { i : SHA256(c_i) = t }
 | `run_bench.ps1` | Chạy kiểm tra đúng + benchmark, ghi `results/raw_bench.txt` |
 | `experiments/openmp_variants.cpp` | So `static`/`dynamic`/`guided`, `reduction`/`critical` và đo riêng phần đọc tệp; kết quả ở `results/openmp_variants/` |
 | `results/` | Kết quả đo thật: `summary.csv`, `scaling_by_N.csv`, `raw_bench.txt` |
-| `docs/` | Đặc tả, thiết kế (PCAM + reduction), môi trường, phương pháp đo, slide trình bày |
-| `docs/Bao cao TTSS.pdf` | Báo cáo cuối kỳ của nhóm (bài A1 và A2); mã LaTeX, số liệu và script vẽ biểu đồ ở `docs/bao_cao/` |
+| `tai_lieu/` | Đặc tả, thiết kế (PCAM + reduction), môi trường, phương pháp đo, slide trình bày |
+| `tai_lieu/Bao cao TTSS.pdf` | Báo cáo cuối kỳ của nhóm (bài A1 và A2); mã LaTeX, số liệu và script vẽ biểu đồ ở `tai_lieu/bao_cao/` |
 
 ## Biên dịch
 
@@ -91,7 +91,7 @@ for (long long i = 0; i < (long long)n; ++i)
 ```
 
 Chi tiết (fork–join, tranh chấp dữ liệu, `critical`/`atomic`/`reduction`, `schedule`)
-ở [docs/design.md](docs/design.md).
+ở [tai_lieu/design.md](tai_lieu/design.md).
 
 ## Kết quả đo (thật)
 
@@ -117,7 +117,7 @@ nhỏ, phần tính chỉ ~0,2 ms nên chi phí tạo luồng chiếm tỉ lệ 
 
 Nhận xét: `E` cao (~90 %) tới 4 luồng rồi giảm. i7-13650HX chỉ có 6 lõi hiệu năng
 (P); các luồng vượt quá 6 chạy trên lõi tiết kiệm (E) hoặc chia lõi nên mỗi luồng
-thêm vào đóng góp ít dần. Phương pháp đo ở [docs/benchmark.md](docs/benchmark.md);
+thêm vào đóng góp ít dần. Phương pháp đo ở [tai_lieu/benchmark.md](tai_lieu/benchmark.md);
 số thô ở [results/raw_bench.txt](results/raw_bench.txt).
 
 ## Tính đúng đắn
